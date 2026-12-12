@@ -1,0 +1,23 @@
+# Python & Django
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.sqlite3-journal
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+backend/.env
+
+# Node & Vite React
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env
+
+# OS & Artifacts
+.DS_Store
+Thumbs.db
+*.bundle
