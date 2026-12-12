@@ -230,7 +230,14 @@ describe("Event Ticket Booking SPA", () => {
     expect(cancelButtons).toHaveLength(1);
 
     await user.click(cancelButtons[0]);
+    const cancelDialog = screen.getByRole("dialog", { name: /cancel booking\?/i });
+    await user.click(within(cancelDialog).getByRole("button", { name: /confirm cancellation/i }));
     await waitFor(() => expect(mockedApi.cancelBooking).toHaveBeenCalledWith(1));
+
+    // Filter tabs work cleanly
+    await user.click(screen.getByRole("button", { name: /^cancelled$/i }));
+    expect(screen.getByText("Upcoming Symphony")).toBeInTheDocument();
+    expect(screen.queryByText("Past Conference")).not.toBeInTheDocument();
   });
 
   it("shows Admin controls for adding, editing, deleting events, and adding seats", async () => {
@@ -301,7 +308,7 @@ describe("Event Ticket Booking SPA", () => {
         "Secret123!"
       )
     );
-    expect(await screen.findByText(/upcoming events/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /upcoming events/i })).toBeInTheDocument();
   });
 
   it("allows admin to create, edit, and delete an event through modals", async () => {

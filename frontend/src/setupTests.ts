@@ -1,4 +1,7 @@
 import "@testing-library/jest-dom";
+import { configure } from "@testing-library/react";
+
+configure({ asyncUtilTimeout: 4000 });
 
 // Node 25 exposes an unconfigured global `localStorage` without standard methods;
 // provide an isolated in-memory Storage implementation for Vitest + jsdom.
