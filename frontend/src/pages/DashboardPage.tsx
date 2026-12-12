@@ -15,6 +15,7 @@ import EventFormModal from "../components/EventFormModal";
 import SearchFilterBar from "../components/SearchFilterBar";
 import { useAuth } from "../context/AuthContext";
 import type { EventItem, EventPayload, EventSearchFilters } from "../types/api";
+import { formatPrice } from "../utils/format";
 
 export default function DashboardPage() {
   const { isAdmin } = useAuth();
@@ -74,7 +75,7 @@ export default function DashboardPage() {
       );
       setFeedback({
         type: "success",
-        text: `Successfully booked ${booking.tickets} ticket(s) for ${booking.event.name} ($${Number(booking.totalPrice).toFixed(2)}).`,
+        text: `Booked ${booking.tickets} ${booking.tickets === 1 ? "ticket" : "tickets"} for ${booking.event.name} (${formatPrice(booking.totalPrice)}).`,
       });
     } catch (err) {
       setFeedback({
@@ -106,7 +107,7 @@ export default function DashboardPage() {
     try {
       await deleteEvent(eventId);
       setEvents((prev) => prev.filter((ev) => ev.id !== eventId));
-      setFeedback({ type: "success", text: "Event deleted successfully." });
+      setFeedback({ type: "success", text: "Event deleted." });
     } catch (err) {
       setFeedback({
         type: "error",
@@ -120,17 +121,19 @@ export default function DashboardPage() {
     setEvents((prev) => prev.map((ev) => (ev.id === updated.id ? updated : ev)));
     setFeedback({
       type: "success",
-      text: `Added ${seats} seat(s) to "${updated.name}". Now ${updated.seatsAvailable} available.`,
+      text: `Added ${seats} seats to "${updated.name}". ${updated.seatsAvailable} seats available.`,
     });
   };
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-md">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-6 py-8 lg:px-8">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#00462D] bg-[#00462D] p-6 text-white">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Upcoming Events</h1>
-          <p className="mt-1 text-sm text-indigo-100">
-            Discover concerts, conferences, sports, and theatre shows near you.
+          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px] sm:text-[40px] sm:leading-[46px] sm:tracking-[-0.75px]">
+            Upcoming events
+          </h1>
+          <p className="mt-1.5 text-sm text-[#95D4B2]">
+            Browse concerts, conferences, sports, and theatre with live seat availability.
           </p>
         </div>
 
@@ -138,23 +141,23 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+            className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#00462D] transition duration-120 ease-out hover:bg-[#EAF3EB]"
           >
             <CalendarPlus className="h-4 w-4" />
-            Add Event
+            Add event
           </button>
         )}
-      </div>
+      </section>
 
       <SearchFilterBar onSearch={handleSearch} onReset={loadEvents} loading={loading} />
 
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`rounded-[4px] border px-4 py-3 text-sm font-medium ${
             feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "border-[#0D5137]/25 bg-[#EAF3EB] text-[#003824]"
+              : "border-[#BA1A1A]/30 bg-[#FFDAD6] text-[#93000A]"
           }`}
         >
           {feedback.text}
@@ -162,20 +165,25 @@ export default function DashboardPage() {
       )}
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white p-5" />
+            <div
+              key={n}
+              className="h-64 animate-pulse rounded-[6px] border border-[#BFC9C1] bg-white p-5"
+            />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-base font-medium text-slate-700">No upcoming events match your search.</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Try clearing your filters or check back later for new listings.
+        <div className="rounded-[6px] border border-dashed border-[#BFC9C1] bg-white p-12 text-center">
+          <p className="text-base font-semibold text-[#191C1A]">
+            No upcoming events match your filters.
+          </p>
+          <p className="mt-1 text-sm text-[#404943]">
+            Reset filters or check back for newly listed events.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {events.map((ev) => (
             <EventCard
               key={ev.id}

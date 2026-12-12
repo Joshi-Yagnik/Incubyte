@@ -13,7 +13,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
     return <Navigate to="/login" replace />;
   }
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F8FAF6] text-[#191C1A]">
       <Navbar />
       {children}
     </div>

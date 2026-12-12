@@ -18,6 +18,14 @@ const initialFilters: EventSearchFilters = {
   maxPrice: "",
 };
 
+const categoryChips = [
+  { value: "", label: "All" },
+  { value: "concert", label: "Concert" },
+  { value: "conference", label: "Conference" },
+  { value: "sports", label: "Sports" },
+  { value: "theatre", label: "Theatre" },
+];
+
 export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFilterBarProps) {
   const [filters, setFilters] = useState<EventSearchFilters>(initialFilters);
 
@@ -31,18 +39,47 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
     onReset();
   };
 
+  const handleChipClick = (categoryValue: string) => {
+    const next = { ...filters, category: categoryValue };
+    setFilters(next);
+    onSearch(next);
+  };
+
   const inputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20";
+    "w-full rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-sm text-[#191C1A] placeholder:text-[#707973] transition duration-120 ease-out focus:border-[#00462D] focus:outline-none focus:ring-2 focus:ring-[#00462D]/15";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      className="space-y-4 rounded-[6px] border border-[#BFC9C1] bg-white p-5"
     >
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#ECEFEA] pb-3">
+        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.04em] text-[#404943]">
+          Categories
+        </span>
+        {categoryChips.map((chip) => {
+          const active = (filters.category ?? "") === chip.value;
+          return (
+            <button
+              key={chip.label}
+              type="button"
+              onClick={() => handleChipClick(chip.value)}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold transition duration-120 ease-out ${
+                active
+                  ? "border-[#00462D] bg-[#00462D] text-white"
+                  : "border-[#BFC9C1] bg-[#F2F4F0] text-[#404943] hover:bg-[#DBE5DD] hover:text-[#191C1A]"
+              }`}
+            >
+              {chip.label}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="filter-name" className="mb-1 block text-xs font-medium text-slate-600">
-            Event Name
+          <label htmlFor="filter-name" className="mb-1 block text-xs font-semibold text-[#404943]">
+            Event name
           </label>
           <input
             id="filter-name"
@@ -55,7 +92,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
         </div>
 
         <div>
-          <label htmlFor="filter-venue" className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor="filter-venue" className="mb-1 block text-xs font-semibold text-[#404943]">
             Venue
           </label>
           <input
@@ -69,7 +106,10 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
         </div>
 
         <div>
-          <label htmlFor="filter-category" className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor="filter-category"
+            className="mb-1 block text-xs font-semibold text-[#404943]"
+          >
             Category
           </label>
           <select
@@ -78,7 +118,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
             onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))}
             className={inputClass}
           >
-            <option value="">All Categories</option>
+            <option value="">All categories</option>
             <option value="concert">Concert</option>
             <option value="conference">Conference</option>
             <option value="sports">Sports</option>
@@ -88,60 +128,72 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor="filter-min-price" className="mb-1 block text-xs font-medium text-slate-600">
-              Min Price ($)
+            <label
+              htmlFor="filter-min-price"
+              className="mb-1 block text-xs font-semibold text-[#404943]"
+            >
+              Min price ($)
             </label>
             <input
               id="filter-min-price"
               type="number"
               min="0"
               step="0.01"
-              placeholder="0"
+              placeholder="0.00"
               value={filters.minPrice ?? ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, minPrice: e.target.value }))}
-              className={inputClass}
+              className={`${inputClass} tabular-mono`}
             />
           </div>
           <div>
-            <label htmlFor="filter-max-price" className="mb-1 block text-xs font-medium text-slate-600">
-              Max Price ($)
+            <label
+              htmlFor="filter-max-price"
+              className="mb-1 block text-xs font-semibold text-[#404943]"
+            >
+              Max price ($)
             </label>
             <input
               id="filter-max-price"
               type="number"
               min="0"
               step="0.01"
-              placeholder="500"
+              placeholder="500.00"
               value={filters.maxPrice ?? ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, maxPrice: e.target.value }))}
-              className={inputClass}
+              className={`${inputClass} tabular-mono`}
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="filter-start-date" className="mb-1 block text-xs font-medium text-slate-600">
-            From Date
+          <label
+            htmlFor="filter-start-date"
+            className="mb-1 block text-xs font-semibold text-[#404943]"
+          >
+            From date
           </label>
           <input
             id="filter-start-date"
             type="date"
             value={filters.startDate ?? ""}
             onChange={(e) => setFilters((prev) => ({ ...prev, startDate: e.target.value }))}
-            className={inputClass}
+            className={`${inputClass} tabular-mono`}
           />
         </div>
 
         <div>
-          <label htmlFor="filter-end-date" className="mb-1 block text-xs font-medium text-slate-600">
-            To Date
+          <label
+            htmlFor="filter-end-date"
+            className="mb-1 block text-xs font-semibold text-[#404943]"
+          >
+            To date
           </label>
           <input
             id="filter-end-date"
             type="date"
             value={filters.endDate ?? ""}
             onChange={(e) => setFilters((prev) => ({ ...prev, endDate: e.target.value }))}
-            className={inputClass}
+            className={`${inputClass} tabular-mono`}
           />
         </div>
 
@@ -149,7 +201,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition duration-120 ease-out hover:bg-[#1F5E43] disabled:opacity-60"
           >
             <Search className="h-4 w-4" />
             Search
@@ -158,10 +210,10 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
             type="button"
             onClick={handleReset}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#404943] transition duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A]"
           >
             <RotateCcw className="h-4 w-4" />
-            Reset
+            Reset filters
           </button>
         </div>
       </div>

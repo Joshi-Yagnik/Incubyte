@@ -1,6 +1,7 @@
 import { CalendarClock, Edit3, MapPin, PlusCircle, Ticket, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { EventItem } from "../types/api";
+import { formatConciseDate, formatPrice } from "../utils/format";
 
 interface EventCardProps {
   event: EventItem;
@@ -12,10 +13,10 @@ interface EventCardProps {
 }
 
 const categoryBadgeMap: Record<string, string> = {
-  concert: "bg-purple-100 text-purple-800",
-  conference: "bg-sky-100 text-sky-800",
-  sports: "bg-emerald-100 text-emerald-800",
-  theatre: "bg-amber-100 text-amber-800",
+  concert: "bg-[#EAF3EB] text-[#003824] border-[#0D5137]/20",
+  conference: "bg-[#ECEFEA] text-[#191C1A] border-[#BFC9C1]",
+  sports: "bg-[#FFEDE3] text-[#6E3900] border-[#904D01]/25",
+  theatre: "bg-[#FFEDEC] text-[#541F21] border-[#632B2C]/20",
 };
 
 export default function EventCard({
@@ -32,10 +33,12 @@ export default function EventCard({
 
   const hasStarted = new Date(event.dateTime).getTime() <= Date.now();
   const isSoldOut = event.seatsAvailable <= 0;
+  const isLowSeats = !isSoldOut && event.seatsAvailable <= 10;
   const isDisabled = hasStarted || isSoldOut || submitting;
 
   const badgeStyle =
-    categoryBadgeMap[event.category.toLowerCase()] ?? "bg-slate-100 text-slate-800";
+    categoryBadgeMap[event.category.toLowerCase()] ??
+    "bg-[#ECEFEA] text-[#404943] border-[#BFC9C1]";
 
   const handleBookClick = async () => {
     const count = Number(tickets);
@@ -58,60 +61,66 @@ export default function EventCard({
     }
   };
 
-  const buttonLabel = isSoldOut ? "Sold Out" : hasStarted ? "Started" : "Book";
+  const buttonLabel = isSoldOut ? "Sold out" : hasStarted ? "Event started" : "Book tickets";
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <article className="flex flex-col justify-between rounded-[6px] border border-[#BFC9C1] bg-white p-5 transition duration-120 ease-out hover:border-[#707973]">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${badgeStyle}`}
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize ${badgeStyle}`}
           >
             {event.category}
           </span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+          <span className="tabular-mono rounded-[4px] border border-[#DBE5DD] bg-[#F2F4F0] px-2 py-0.5 text-[11px] font-medium text-[#404943]">
             {event.eventCode}
           </span>
         </div>
 
-        <h3 className="text-lg font-bold text-slate-900">{event.name}</h3>
+        <h3 className="text-lg font-semibold leading-6 tracking-[-0.01em] text-[#191C1A]">
+          {event.name}
+        </h3>
 
-        <div className="mt-3 space-y-1.5 text-sm text-slate-600">
+        <div className="mt-3 space-y-1.5 text-[13px] text-[#404943]">
           <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
+            <MapPin className="h-4 w-4 shrink-0 text-[#707973]" />
             <span>{event.venue}</span>
           </p>
           <p className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 shrink-0 text-slate-400" />
-            <span>{new Date(event.dateTime).toLocaleString()}</span>
+            <CalendarClock className="h-4 w-4 shrink-0 text-[#707973]" />
+            <span className="tabular-mono text-[13px]">{formatConciseDate(event.dateTime)}</span>
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5">
+        <div className="mt-4 flex items-center justify-between rounded-[4px] border border-[#DBE5DD] bg-[#F2F4F0] px-3.5 py-2.5">
           <div>
-            <p className="text-xs text-slate-500">Ticket Price</p>
-            <p className="text-base font-bold text-slate-900">
-              ${Number(event.ticketPrice).toFixed(2)}
+            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#404943]">
+              Ticket price
+            </p>
+            <p className="tabular-mono text-base font-semibold text-[#191C1A]">
+              {formatPrice(event.ticketPrice)}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-slate-500">Availability</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#404943]">
+              Seats available
+            </p>
             <p
-              className={`text-sm font-semibold ${
+              className={`tabular-mono text-[13px] font-medium ${
                 isSoldOut
-                  ? "text-rose-600"
-                  : event.seatsAvailable <= 10
-                    ? "text-amber-600"
-                    : "text-emerald-700"
+                  ? "text-[#BA1A1A]"
+                  : isLowSeats
+                    ? "text-[#904D01]"
+                    : "text-[#0D5137]"
               }`}
             >
-              {isSoldOut ? "0 seats left" : `${event.seatsAvailable} seats left`}
+              {isSoldOut ? "0 seats available" : `${event.seatsAvailable} seats available`}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+      <div className="mt-4 space-y-3 border-t border-[#ECEFEA] pt-4">
         <div className="flex items-center gap-2">
           <label htmlFor={`tickets-${event.id}`} className="sr-only">
             Tickets for {event.name}
@@ -126,13 +135,17 @@ export default function EventCard({
             value={tickets}
             disabled={isDisabled}
             onChange={(e) => setTickets(e.target.value)}
-            className="w-20 rounded-lg border border-slate-300 px-2.5 py-2 text-center text-sm font-medium text-slate-900 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400"
+            className="tabular-mono w-20 rounded-[4px] border border-[#BFC9C1] bg-white px-2.5 py-2 text-center text-sm font-medium text-[#191C1A] transition duration-120 ease-out focus:border-[#00462D] focus:outline-none disabled:bg-[#E7E9E4] disabled:text-[#707973]"
           />
           <button
             type="button"
             disabled={isDisabled}
             onClick={handleBookClick}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] px-4 py-2 text-sm font-semibold transition duration-120 ease-out ${
+              isSoldOut || hasStarted
+                ? "cursor-not-allowed border border-[#BA1A1A]/25 bg-[#FFDAD6] text-[#93000A]"
+                : "bg-[#00462D] text-white hover:bg-[#1F5E43] disabled:cursor-not-allowed disabled:opacity-60"
+            }`}
           >
             <Ticket className="h-4 w-4" />
             {buttonLabel}
@@ -140,11 +153,11 @@ export default function EventCard({
         </div>
 
         {isAdmin && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#ECEFEA] pt-3">
             <button
               type="button"
               onClick={() => onEdit(event)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-[4px] border border-[#BFC9C1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#404943] transition duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A]"
             >
               <Edit3 className="h-3.5 w-3.5" />
               Edit
@@ -152,10 +165,10 @@ export default function EventCard({
             <button
               type="button"
               onClick={() => onAddSeats(event)}
-              className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+              className="inline-flex items-center gap-1 rounded-[4px] border border-[#904D01]/30 bg-[#FFEDE3] px-2.5 py-1.5 text-xs font-semibold text-[#6E3900] transition duration-120 ease-out hover:bg-[#904D01] hover:text-white"
             >
               <PlusCircle className="h-3.5 w-3.5" />
-              Add Seats
+              Add seats
             </button>
 
             {confirmDelete ? (
@@ -164,14 +177,14 @@ export default function EventCard({
                   type="button"
                   onClick={handleConfirmDelete}
                   disabled={submitting}
-                  className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+                  className="rounded-[4px] bg-[#BA1A1A] px-2.5 py-1.5 text-xs font-semibold text-white transition duration-120 ease-out hover:bg-[#93000A]"
                 >
                   Confirm
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-600 hover:bg-slate-50"
+                  className="rounded-[4px] border border-[#BFC9C1] bg-white px-2 py-1.5 text-xs font-semibold text-[#404943] hover:bg-[#ECEFEA]"
                 >
                   Cancel
                 </button>
@@ -180,7 +193,7 @@ export default function EventCard({
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                className="ml-auto inline-flex items-center gap-1 rounded-[4px] border border-[#BA1A1A]/30 bg-[#FFEDEC] px-2.5 py-1.5 text-xs font-semibold text-[#BA1A1A] transition duration-120 ease-out hover:bg-[#BA1A1A] hover:text-white"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Delete

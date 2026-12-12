@@ -31,36 +31,39 @@ export default function AddSeatsModal({ event, onClose, onSubmit }: AddSeatsModa
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Add Seats"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      aria-label="Add seats"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#191C1A]/40 p-4"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">Add Seats</h2>
+      <div className="surface-enter w-full max-w-sm rounded-[6px] border border-[#BFC9C1] bg-white p-6 shadow-[0_16px_40px_rgba(25,28,26,0.12)]">
+        <div className="mb-3 flex items-center justify-between border-b border-[#ECEFEA] pb-3">
+          <h2 className="text-lg font-semibold text-[#191C1A]">Add seats</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-[4px] p-1.5 text-[#707973] transition duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="mb-4 text-sm text-slate-600">
-          Adding capacity to <strong className="text-slate-900">{event.name}</strong> (currently{" "}
-          {event.seatsAvailable} seats available).
+        <p className="mb-4 text-sm text-[#404943]">
+          Adding capacity to <strong className="text-[#191C1A]">{event.name}</strong> (currently{" "}
+          <span className="tabular-mono font-medium">{event.seatsAvailable}</span> seats available).
         </p>
 
         {error && (
-          <div className="mb-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <div className="mb-3 rounded-[4px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-sm text-[#93000A]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="add-seats-input" className="mb-1 block text-xs font-medium text-slate-700">
+            <label
+              htmlFor="add-seats-input"
+              className="mb-1 block text-xs font-semibold text-[#404943]"
+            >
               Seats to add
             </label>
             <input
@@ -72,24 +75,24 @@ export default function AddSeatsModal({ event, onClose, onSubmit }: AddSeatsModa
               required
               value={seats}
               onChange={(e) => setSeats(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="tabular-mono w-full rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-sm text-[#191C1A] focus:border-[#00462D] focus:outline-none focus:ring-2 focus:ring-[#00462D]/15"
             />
           </div>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 border-t border-[#ECEFEA] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#404943] transition duration-120 ease-out hover:bg-[#ECEFEA]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition duration-120 ease-out hover:bg-[#1F5E43] disabled:opacity-60"
             >
-              {submitting ? "Adding..." : "Confirm Seats"}
+              {submitting ? "Adding..." : "Confirm seats"}
             </button>
           </div>
         </form>
