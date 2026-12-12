@@ -5,9 +5,9 @@
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
 | Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **31 passed, 0 failed** | 98.40s | Python 3.14.0, Django 6.1.4, file-backed SQLite (`test_db.sqlite3`) |
-| Frontend SPA Component & Flow Tests | `vitest run` | **6 passed, 0 failed** | 48.30s | Vitest 3.2.7, React Testing Library + jsdom |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 3.76s | Zero TypeScript or bundler errors |
-| Live Full-Stack Browser E2E Check | Chrome (`playwright-core`) | **Passed** | 53s | 0 console errors, 0 page errors across all flows |
+| Frontend SPA Component & Flow Tests | `vitest run` | **6 passed, 0 failed** | 25.05s | Vitest 3.2.7, React Testing Library + jsdom |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 17.12s | Zero TypeScript or bundler errors |
+| Live Full-Stack Browser E2E Check | Chrome (`playwright-core`) | **Passed** | 1m14s | 0 console errors, 0 page errors across all flows |
 
 ---
 
