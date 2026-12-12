@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
@@ -277,5 +277,79 @@ describe("Event Ticket Booking SPA", () => {
     await user.click(screen.getByRole("button", { name: /confirm seats/i }));
 
     await waitFor(() => expect(mockedApi.addEventSeats).toHaveBeenCalledWith(21, 50));
+  });
+
+  it("allows new user registration from the register page", async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, "", "/register");
+    mockedApi.registerUser.mockResolvedValue({
+      token: "new-user-jwt",
+      user: { id: 5, name: "New Member", email: "member@example.com", role: "user" },
+    });
+    mockedApi.listEvents.mockResolvedValue([]);
+
+    render(<App />);
+    await user.type(screen.getByLabelText(/full name/i), "New Member");
+    await user.type(screen.getByLabelText(/email/i), "member@example.com");
+    await user.type(screen.getByLabelText(/password/i), "Secret123!");
+    await user.click(screen.getByRole("button", { name: /^register$/i }));
+
+    await waitFor(() =>
+      expect(mockedApi.registerUser).toHaveBeenCalledWith(
+        "New Member",
+        "member@example.com",
+        "Secret123!"
+      )
+    );
+    expect(await screen.findByText(/upcoming events/i)).toBeInTheDocument();
+  });
+
+  it("allows admin to create, edit, and delete an event through modals", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("auth_token", "admin-jwt");
+    localStorage.setItem(
+      "auth_user",
+      JSON.stringify({ id: 9, name: "System Admin", email: "admin@eventbook.local", role: "admin" })
+    );
+
+    const createdEvent = {
+      id: 30,
+      eventCode: "NEW-30",
+      name: "Winter Gala",
+      venue: "City Hall",
+      category: "concert",
+      dateTime: futureDate,
+      ticketPrice: 75,
+      seatsAvailable: 120,
+    };
+    mockedApi.listEvents.mockResolvedValue([]);
+    mockedApi.createEvent.mockResolvedValue(createdEvent);
+    mockedApi.updateEvent.mockResolvedValue({ ...createdEvent, name: "Winter Gala Deluxe" });
+    mockedApi.deleteEvent.mockResolvedValue(undefined);
+
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /add event/i }));
+    const createDialog = screen.getByRole("dialog", { name: /create new event/i });
+    await user.type(within(createDialog).getByLabelText(/event code/i), "NEW-30");
+    await user.type(within(createDialog).getByLabelText(/event name/i), "Winter Gala");
+    await user.type(within(createDialog).getByLabelText(/^venue$/i), "City Hall");
+    await user.click(within(createDialog).getByRole("button", { name: /create event/i }));
+
+    expect(await screen.findByText("Winter Gala")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^edit$/i }));
+    const editDialog = screen.getByRole("dialog", { name: /edit event/i });
+    const nameInput = within(editDialog).getByLabelText(/event name/i);
+    await user.clear(nameInput);
+    await user.type(nameInput, "Winter Gala Deluxe");
+    await user.click(within(editDialog).getByRole("button", { name: /save changes/i }));
+
+    expect(await screen.findByText("Winter Gala Deluxe")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^delete$/i }));
+    await user.click(screen.getByRole("button", { name: /^confirm$/i }));
+
+    await waitFor(() => expect(mockedApi.deleteEvent).toHaveBeenCalledWith(30));
+    await waitFor(() => expect(screen.queryByText("Winter Gala Deluxe")).not.toBeInTheDocument());
   });
 });
