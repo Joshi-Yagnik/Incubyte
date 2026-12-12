@@ -13,7 +13,7 @@ from accounts.models import User
 from bookings.models import Booking
 from config.exceptions import ConflictError, ForbiddenError, NotFoundError, ValidationAppError
 from events.models import Event
-from events.services import parse_positive_or_zero_int
+from events.validators import parse_positive_or_zero_int
 
 
 class BookingService:

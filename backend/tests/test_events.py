@@ -268,3 +268,44 @@ class TestEventsAPI:
         )
         assert date_filtered.status_code == 200
         assert [e["eventCode"] for e in date_filtered.json()] == ["S-2"]
+
+    def test_event_validation_and_not_found_errors(self, auth_client, future_iso) -> None:
+        admin_client, _ = auth_client(email="admin@example.com", role="admin")
+        user_client, _ = auth_client(email="user@example.com")
+
+        bad_price = admin_client.post(
+            "/api/events",
+            {
+                "eventCode": "BAD-1",
+                "name": "Bad Price",
+                "venue": "Hall",
+                "category": "concert",
+                "dateTime": future_iso(3),
+                "ticketPrice": "-10.00",
+                "seatsAvailable": 10,
+            },
+            format="json",
+        )
+        assert bad_price.status_code == 400
+
+        bad_date = admin_client.post(
+            "/api/events",
+            {
+                "eventCode": "BAD-2",
+                "name": "Bad Date",
+                "venue": "Hall",
+                "category": "concert",
+                "dateTime": "not-a-date",
+                "ticketPrice": "10.00",
+                "seatsAvailable": 10,
+            },
+            format="json",
+        )
+        assert bad_date.status_code == 400
+
+        assert admin_client.put("/api/events/99999", {"name": "Ghost"}, format="json").status_code == 404
+        assert admin_client.post("/api/events/99999/add-seats", {"seats": 5}, format="json").status_code == 404
+        assert user_client.post("/api/events/99999/book", {"tickets": 1}, format="json").status_code == 404
+        assert user_client.post("/api/bookings/99999/cancel").status_code == 404
+        assert user_client.get("/api/events/search?minPrice=abc").status_code == 400
+        assert user_client.get("/api/events/search?startDate=invalid").status_code == 400
