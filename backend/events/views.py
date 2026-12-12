@@ -49,3 +49,16 @@ class EventDetailView(APIView):
     def delete(self, request: Request, event_id: int) -> Response:
         EventService.delete_event(event_id=event_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class EventAddSeatsView(APIView):
+    """POST /api/events/:id/add-seats — Add seats to an event (Admin only)."""
+
+    permission_classes = [IsAuthenticated, IsAdminRole]
+
+    def post(self, request: Request, event_id: int) -> Response:
+        event = EventService.add_seats(
+            event_id=event_id,
+            raw_seats=request.data.get("seats"),
+        )
+        return Response(EventSerializer(event).data, status=status.HTTP_200_OK)

@@ -5,6 +5,7 @@ from datetime import datetime, time, timezone as dt_timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping
 
+from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
@@ -188,3 +189,14 @@ class EventService:
     def delete_event(event_id: int) -> None:
         event = EventService.get_event_or_404(event_id)
         event.delete()
+
+    @staticmethod
+    def add_seats(event_id: int, raw_seats: Any) -> Event:
+        seats = parse_positive_or_zero_int(raw_seats, "seats", minimum=1)
+        with transaction.atomic():
+            event = Event.objects.select_for_update().filter(pk=event_id).first()
+            if event is None:
+                raise NotFoundError("Event not found.")
+            event.seats_available += seats
+            event.save(update_fields=["seats_available", "updated_at"])
+            return event

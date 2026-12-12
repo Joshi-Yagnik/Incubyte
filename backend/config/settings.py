@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "events",
+    "bookings",
 ]
 
 MIDDLEWARE = [

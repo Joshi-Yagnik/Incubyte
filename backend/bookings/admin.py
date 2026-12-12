@@ -1,0 +1,8 @@
+from django.contrib import admin
+from bookings.models import Booking
+
+
+@admin.register(Booking)
+class BookingAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "event", "tickets", "total_price", "status", "booked_at")
+    list_filter = ("status",)
