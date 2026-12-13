@@ -16,6 +16,8 @@ vi.mock("../api/client", () => ({
   addEventSeats: vi.fn(),
   getMyBookings: vi.fn(),
   cancelBooking: vi.fn(),
+  getAllPasses: vi.fn(),
+  scanTicketPass: vi.fn(),
 }));
 
 const mockedApi = vi.mocked(api);
@@ -117,6 +119,9 @@ describe("Event Ticket Booking SPA", () => {
       totalPrice: 130,
       bookedAt: new Date().toISOString(),
       status: "confirmed",
+      ticketCode: "48291037",
+      isUsed: false,
+      checkedInAt: null,
     });
 
     render(<App />);
@@ -154,6 +159,9 @@ describe("Event Ticket Booking SPA", () => {
         totalPrice: 160,
         bookedAt: new Date().toISOString(),
         status: "confirmed",
+        ticketCode: "11223344",
+        isUsed: false,
+        checkedInAt: null,
         event: {
           id: 10,
           eventCode: "FUT-1",
@@ -172,6 +180,9 @@ describe("Event Ticket Booking SPA", () => {
         totalPrice: 50,
         bookedAt: new Date().toISOString(),
         status: "cancelled",
+        ticketCode: "55667788",
+        isUsed: false,
+        checkedInAt: null,
         event: {
           id: 11,
           eventCode: "CAN-2",
@@ -190,6 +201,9 @@ describe("Event Ticket Booking SPA", () => {
         totalPrice: 40,
         bookedAt: pastDate,
         status: "confirmed",
+        ticketCode: "99887766",
+        isUsed: false,
+        checkedInAt: null,
         event: {
           id: 12,
           eventCode: "OLD-3",
@@ -201,6 +215,27 @@ describe("Event Ticket Booking SPA", () => {
           seatsAvailable: 10,
         },
       },
+      {
+        id: 4,
+        userId: 1,
+        tickets: 1,
+        totalPrice: 95,
+        bookedAt: new Date().toISOString(),
+        status: "confirmed",
+        ticketCode: "77665544",
+        isUsed: true,
+        checkedInAt: new Date().toISOString(),
+        event: {
+          id: 13,
+          eventCode: "USED-4",
+          name: "Checked In Gala",
+          venue: "Grand Ballroom",
+          category: "concert",
+          dateTime: futureDate,
+          ticketPrice: 95,
+          seatsAvailable: 5,
+        },
+      },
     ]);
     mockedApi.cancelBooking.mockResolvedValue({
       id: 1,
@@ -209,6 +244,9 @@ describe("Event Ticket Booking SPA", () => {
       totalPrice: 160,
       bookedAt: new Date().toISOString(),
       status: "cancelled",
+      ticketCode: "11223344",
+      isUsed: false,
+      checkedInAt: null,
       event: {
         id: 10,
         eventCode: "FUT-1",
@@ -225,7 +263,17 @@ describe("Event Ticket Booking SPA", () => {
     expect(await screen.findByText("Upcoming Symphony")).toBeInTheDocument();
     expect(screen.getByText("Cancelled Comedy")).toBeInTheDocument();
     expect(screen.getByText("Past Conference")).toBeInTheDocument();
+    expect(screen.getByText("Checked In Gala")).toBeInTheDocument();
+    expect(screen.getByText(/11223344/)).toBeInTheDocument();
 
+    // Open QR pass modal for confirmed booking
+    await user.click(screen.getAllByRole("button", { name: /view qr pass/i })[0]);
+    const qrDialog = screen.getByRole("dialog", { name: /stagepass entry ticket/i });
+    expect(within(qrDialog).getByText("11223344")).toBeInTheDocument();
+    expect(qrDialog.querySelector("svg")).toBeInTheDocument();
+    await user.click(within(qrDialog).getByRole("button", { name: /close ticket pass/i }));
+
+    // Only the unused confirmed upcoming booking has a Cancel booking button
     const cancelButtons = screen.getAllByRole("button", { name: /^cancel booking$/i });
     expect(cancelButtons).toHaveLength(1);
 
@@ -358,5 +406,64 @@ describe("Event Ticket Booking SPA", () => {
 
     await waitFor(() => expect(mockedApi.deleteEvent).toHaveBeenCalledWith(30));
     await waitFor(() => expect(screen.queryByText("Winter Gala Deluxe")).not.toBeInTheDocument());
+  });
+
+  it("replaces My bookings with Camera scanner for admin users and verifies QR ticket codes once", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("auth_token", "admin-jwt");
+    localStorage.setItem(
+      "auth_user",
+      JSON.stringify({ id: 9, name: "System Admin", email: "admin@eventbook.local", role: "admin" })
+    );
+
+    const passRecord = {
+      id: 50,
+      userId: 3,
+      userName: "Elena Vance",
+      userEmail: "elena@example.com",
+      tickets: 2,
+      totalPrice: 170,
+      bookedAt: new Date().toISOString(),
+      status: "confirmed" as const,
+      ticketCode: "84920317",
+      isUsed: false,
+      checkedInAt: null,
+      event: {
+        id: 10,
+        eventCode: "CON-2027",
+        name: "Symphony Under the Stars",
+        venue: "Royal Albert Hall",
+        category: "concert",
+        dateTime: futureDate,
+        ticketPrice: 85,
+        seatsAvailable: 148,
+      },
+    };
+
+    mockedApi.listEvents.mockResolvedValue([]);
+    mockedApi.getAllPasses.mockResolvedValue([passRecord]);
+    mockedApi.scanTicketPass.mockResolvedValue({
+      ...passRecord,
+      isUsed: true,
+      checkedInAt: new Date().toISOString(),
+    });
+
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: /upcoming events/i })).toBeInTheDocument();
+
+    // Admin must NOT see My bookings, and MUST see Camera scanner
+    expect(screen.queryByRole("link", { name: /my bookings/i })).not.toBeInTheDocument();
+    const scannerLink = screen.getByRole("link", { name: /camera scanner/i });
+    await user.click(scannerLink);
+
+    expect(await screen.findByRole("heading", { name: /camera ticket scanner/i })).toBeInTheDocument();
+    expect(await screen.findByText("84920317")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /start camera/i })).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/ticket code/i), "84920317");
+    await user.click(screen.getByRole("button", { name: /verify & check in/i }));
+
+    await waitFor(() => expect(mockedApi.scanTicketPass).toHaveBeenCalledWith("84920317"));
+    expect(await screen.findByText(/entry confirmed/i)).toBeInTheDocument();
   });
 });
