@@ -74,7 +74,7 @@ export default function MyBookingsPage() {
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-8 px-4 py-8 lg:px-8">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="flex flex-col gap-1">
           <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-[#191C1A] md:text-[40px] md:leading-[46px] md:tracking-[-0.75px]">
@@ -155,9 +155,9 @@ export default function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className="grid grid-cols-1 items-center gap-6 rounded-[6px] border border-[#BFC9C1] bg-white p-4 lg:grid-cols-12 lg:p-6"
+                className="grid grid-cols-1 items-center gap-4 rounded-[6px] border border-[#BFC9C1] bg-white p-4 sm:gap-6 lg:grid-cols-12 lg:p-6"
               >
-                <div className="flex items-start gap-4 lg:col-span-6">
+                <div className="flex min-w-0 items-start gap-4 lg:col-span-6">
                   <div className="hidden h-20 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-[4px] border border-[#BFC9C1] bg-[#F2F4F0] text-center sm:flex">
                     <QrCode className="h-5 w-5 text-[#00462D]" aria-hidden="true" />
                     <span className="tabular-mono text-[11px] font-medium text-[#191C1A]">
@@ -165,7 +165,7 @@ export default function MyBookingsPage() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col gap-1">
+                  <div className="min-w-0 flex flex-1 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="tabular-mono text-[13px] font-medium text-[#404943]">
                         BKG-{booking.id} · {booking.event.eventCode}
@@ -186,7 +186,7 @@ export default function MyBookingsPage() {
                       )}
                     </div>
 
-                    <h2 className="text-base font-semibold leading-[22px] text-[#191C1A]">
+                    <h2 className="break-words text-base font-semibold leading-[22px] text-[#191C1A]">
                       {booking.event.name}
                     </h2>
 
@@ -217,12 +217,12 @@ export default function MyBookingsPage() {
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 lg:col-span-4 lg:justify-end">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center lg:col-span-4 lg:justify-end">
                   {!isCancelled && (
                     <button
                       type="button"
                       onClick={() => setSelectedPass(booking)}
-                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[4px] border border-[#00462D] bg-[#EAF3EB] px-3.5 py-2 text-sm font-semibold text-[#003824] transition-colors duration-120 ease-out hover:bg-[#00462D] hover:text-white"
+                      className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[4px] border border-[#00462D] bg-[#EAF3EB] px-3.5 py-2 text-sm font-semibold text-[#003824] transition-colors duration-120 ease-out hover:bg-[#00462D] hover:text-white sm:w-auto"
                     >
                       <QrCode className="h-4 w-4" aria-hidden="true" />
                       View QR pass
@@ -234,12 +234,12 @@ export default function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === booking.id}
                       onClick={() => setPendingCancel(booking)}
-                      className="inline-flex min-h-10 items-center justify-center rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#BA1A1A] transition-colors duration-120 ease-out hover:bg-[#FFDAD6] hover:text-[#93000A] disabled:opacity-60"
+                      className="inline-flex min-h-10 w-full items-center justify-center rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#BA1A1A] transition-colors duration-120 ease-out hover:bg-[#FFDAD6] hover:text-[#93000A] disabled:opacity-60 sm:w-auto"
                     >
                       Cancel booking
                     </button>
                   ) : (
-                    <span className="text-[13px] text-[#404943]">
+                    <span className="text-center text-[13px] text-[#404943] sm:text-left">
                       {isCancelled
                         ? "Tickets returned"
                         : booking.isUsed

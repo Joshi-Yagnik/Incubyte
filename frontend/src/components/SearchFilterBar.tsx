@@ -51,7 +51,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-[6px] border border-[#BFC9C1] bg-white p-5"
+      className="space-y-4 rounded-[6px] border border-[#BFC9C1] bg-white p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-[#ECEFEA] pb-3">
         <span className="mr-1 text-xs font-semibold uppercase tracking-[0.04em] text-[#404943]">
@@ -77,7 +77,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+        <div className="min-w-0">
           <label htmlFor="filter-name" className="mb-1 block text-xs font-semibold text-[#404943]">
             Event name
           </label>
@@ -91,7 +91,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="filter-venue" className="mb-1 block text-xs font-semibold text-[#404943]">
             Venue
           </label>
@@ -105,7 +105,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="filter-category"
             className="mb-1 block text-xs font-semibold text-[#404943]"
@@ -165,7 +165,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="filter-start-date"
             className="mb-1 block text-xs font-semibold text-[#404943]"
@@ -181,7 +181,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="filter-end-date"
             className="mb-1 block text-xs font-semibold text-[#404943]"
@@ -197,11 +197,11 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
           />
         </div>
 
-        <div className="flex items-end gap-2 sm:col-span-2">
+        <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:items-end">
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition duration-120 ease-out hover:bg-[#1F5E43] disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition duration-120 ease-out hover:bg-[#1F5E43] disabled:opacity-60 sm:flex-1"
           >
             <Search className="h-4 w-4" />
             Search
@@ -210,7 +210,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
             type="button"
             onClick={handleReset}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#404943] transition duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A]"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[4px] border border-[#BFC9C1] bg-white px-4 py-2 text-sm font-semibold text-[#404943] transition duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A] sm:w-auto"
           >
             <RotateCcw className="h-4 w-4" />
             Reset filters

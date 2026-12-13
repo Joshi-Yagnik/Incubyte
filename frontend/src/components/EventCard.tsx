@@ -64,8 +64,8 @@ export default function EventCard({
   const buttonLabel = isSoldOut ? "Sold out" : hasStarted ? "Event started" : "Book tickets";
 
   return (
-    <article className="flex flex-col justify-between rounded-[6px] border border-[#BFC9C1] bg-white p-5 transition duration-120 ease-out hover:border-[#707973]">
-      <div>
+    <article className="flex min-w-0 flex-col justify-between rounded-[6px] border border-[#BFC9C1] bg-white p-4 transition duration-120 ease-out hover:border-[#707973] sm:p-5">
+      <div className="min-w-0">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize ${badgeStyle}`}
@@ -77,14 +77,14 @@ export default function EventCard({
           </span>
         </div>
 
-        <h3 className="text-lg font-semibold leading-6 tracking-[-0.01em] text-[#191C1A]">
+        <h3 className="break-words text-lg font-semibold leading-6 tracking-[-0.01em] text-[#191C1A]">
           {event.name}
         </h3>
 
         <div className="mt-3 space-y-1.5 text-[13px] text-[#404943]">
           <p className="flex items-center gap-2">
             <MapPin className="h-4 w-4 shrink-0 text-[#707973]" />
-            <span>{event.venue}</span>
+            <span className="break-words">{event.venue}</span>
           </p>
           <p className="flex items-center gap-2">
             <CalendarClock className="h-4 w-4 shrink-0 text-[#707973]" />
@@ -92,7 +92,7 @@ export default function EventCard({
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between rounded-[4px] border border-[#DBE5DD] bg-[#F2F4F0] px-3.5 py-2.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#DBE5DD] bg-[#F2F4F0] px-3.5 py-2.5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#404943]">
               Ticket price
@@ -135,13 +135,13 @@ export default function EventCard({
             value={tickets}
             disabled={isDisabled}
             onChange={(e) => setTickets(e.target.value)}
-            className="tabular-mono w-20 rounded-[4px] border border-[#BFC9C1] bg-white px-2.5 py-2 text-center text-sm font-medium text-[#191C1A] transition duration-120 ease-out focus:border-[#00462D] focus:outline-none disabled:bg-[#E7E9E4] disabled:text-[#707973]"
+            className="tabular-mono min-h-10 w-16 rounded-[4px] border border-[#BFC9C1] bg-white px-2 py-2 text-center text-sm font-medium text-[#191C1A] transition duration-120 ease-out focus:border-[#00462D] focus:outline-none disabled:bg-[#E7E9E4] disabled:text-[#707973] sm:w-20"
           />
           <button
             type="button"
             disabled={isDisabled}
             onClick={handleBookClick}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] px-4 py-2 text-sm font-semibold transition duration-120 ease-out ${
+            className={`inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[4px] px-3 py-2 text-sm font-semibold transition duration-120 ease-out sm:px-4 ${
               isSoldOut || hasStarted
                 ? "cursor-not-allowed border border-[#BA1A1A]/25 bg-[#FFDAD6] text-[#93000A]"
                 : "bg-[#00462D] text-white hover:bg-[#1F5E43] disabled:cursor-not-allowed disabled:opacity-60"

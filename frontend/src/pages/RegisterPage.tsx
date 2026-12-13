@@ -27,8 +27,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F8FAF6] p-6">
-      <div className="w-full max-w-md rounded-[6px] border border-[#BFC9C1] bg-white p-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#F8FAF6] p-4 sm:p-6">
+      <div className="w-full max-w-md rounded-[6px] border border-[#BFC9C1] bg-white p-6 sm:p-8">
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-[4px] bg-[#00462D] text-white">
             <Ticket className="h-5 w-5" />

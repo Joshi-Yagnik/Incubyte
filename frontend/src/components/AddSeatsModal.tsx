@@ -34,7 +34,7 @@ export default function AddSeatsModal({ event, onClose, onSubmit }: AddSeatsModa
       aria-label="Add seats"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#191C1A]/40 p-4"
     >
-      <div className="surface-enter w-full max-w-sm rounded-[6px] border border-[#BFC9C1] bg-white p-6 shadow-[0_16px_40px_rgba(25,28,26,0.12)]">
+      <div className="surface-enter max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-[6px] border border-[#BFC9C1] bg-white p-5 shadow-[0_16px_40px_rgba(25,28,26,0.12)] sm:p-6">
         <div className="mb-3 flex items-center justify-between border-b border-[#ECEFEA] pb-3">
           <h2 className="text-lg font-semibold text-[#191C1A]">Add seats</h2>
           <button

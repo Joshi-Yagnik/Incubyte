@@ -126,9 +126,9 @@ export default function DashboardPage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-6 px-6 py-8 lg:px-8">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#00462D] bg-[#00462D] p-6 text-white">
-        <div>
+    <main className="mx-auto max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <section className="flex flex-col justify-between gap-4 rounded-[6px] border border-[#00462D] bg-[#00462D] p-5 text-white sm:flex-row sm:items-center sm:p-6">
+        <div className="min-w-0">
           <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px] sm:text-[40px] sm:leading-[46px] sm:tracking-[-0.75px]">
             Upcoming events
           </h1>
@@ -141,7 +141,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#00462D] transition duration-120 ease-out hover:bg-[#EAF3EB]"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-white/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#00462D] transition duration-120 ease-out hover:bg-[#EAF3EB] sm:w-auto"
           >
             <CalendarPlus className="h-4 w-4" />
             Add event
@@ -165,7 +165,7 @@ export default function DashboardPage() {
       )}
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <div
               key={n}
@@ -174,7 +174,7 @@ export default function DashboardPage() {
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-[6px] border border-dashed border-[#BFC9C1] bg-white p-12 text-center">
+        <div className="rounded-[6px] border border-dashed border-[#BFC9C1] bg-white p-8 text-center sm:p-12">
           <p className="text-base font-semibold text-[#191C1A]">
             No upcoming events match your filters.
           </p>
@@ -183,7 +183,7 @@ export default function DashboardPage() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {events.map((ev) => (
             <EventCard
               key={ev.id}

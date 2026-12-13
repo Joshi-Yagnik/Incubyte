@@ -19,7 +19,7 @@ export default function QRPassModal({ booking, holderName, onClose }: QRPassModa
       aria-labelledby="pass-dialog-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#191C1A]/45 p-4"
     >
-      <div className="surface-enter w-full max-w-md overflow-hidden rounded-[6px] border border-[#BFC9C1] bg-white shadow-xl">
+      <div className="surface-enter max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[6px] border border-[#BFC9C1] bg-white shadow-xl">
         <header className="flex items-center justify-between border-b border-[#BFC9C1] bg-[#00462D] px-6 py-4 text-white">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5" aria-hidden="true" />

@@ -195,10 +195,10 @@ export default function ScannerPage() {
   }, [passes]);
 
   return (
-    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-8 lg:px-8">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#00462D] bg-[#00462D] p-6 text-white">
-        <div>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px] sm:text-[34px]">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <section className="flex flex-col justify-between gap-4 rounded-[6px] border border-[#00462D] bg-[#00462D] p-5 text-white sm:flex-row sm:items-center sm:p-6">
+        <div className="min-w-0">
+          <h1 className="text-[26px] font-bold leading-[32px] tracking-[-0.5px] sm:text-[34px] sm:leading-[40px]">
             Camera ticket scanner
           </h1>
           <p className="mt-1 text-sm text-[#95D4B2]">
@@ -206,7 +206,7 @@ export default function ScannerPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:items-center">
           <div className="rounded-[4px] border border-white/20 bg-[#1F5E43] px-3.5 py-2 text-center">
             <p className="text-[11px] font-semibold uppercase text-[#95D4B2]">Ready</p>
             <p className="tabular-mono text-lg font-bold text-white">{stats.validUnused}</p>
@@ -219,8 +219,8 @@ export default function ScannerPage() {
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="space-y-4 lg:col-span-5">
-          <div className="rounded-[6px] border border-[#BFC9C1] bg-white p-5">
+        <section className="min-w-0 space-y-4 lg:col-span-5">
+          <div className="rounded-[6px] border border-[#BFC9C1] bg-white p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-semibold text-[#191C1A]">Live camera scan</h2>
               {cameraActive ? (
@@ -283,7 +283,7 @@ export default function ScannerPage() {
                 >
                   Ticket code (manual entry)
                 </label>
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     id="scan-ticket-code"
                     type="text"
@@ -291,12 +291,12 @@ export default function ScannerPage() {
                     value={manualCode}
                     onChange={(e) => setManualCode(e.target.value)}
                     placeholder="Enter 8-digit pass code..."
-                    className="tabular-mono flex-1 rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-sm text-[#191C1A] placeholder:text-[#707973] focus:border-[#00462D] focus:outline-none focus:ring-2 focus:ring-[#00462D]/15"
+                    className="tabular-mono min-h-10 w-full min-w-0 rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-sm text-[#191C1A] placeholder:text-[#707973] focus:border-[#00462D] focus:outline-none focus:ring-2 focus:ring-[#00462D]/15 sm:flex-1"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition-colors duration-120 hover:bg-[#1F5E43] disabled:opacity-60"
+                    className="min-h-10 w-full shrink-0 rounded-[4px] bg-[#00462D] px-4 py-2 text-sm font-semibold text-white transition-colors duration-120 hover:bg-[#1F5E43] disabled:opacity-60 sm:w-auto"
                   >
                     {submitting ? "Verifying..." : "Verify & check in"}
                   </button>
@@ -338,7 +338,7 @@ export default function ScannerPage() {
           )}
         </section>
 
-        <section className="rounded-[6px] border border-[#BFC9C1] bg-white p-5 lg:col-span-7">
+        <section className="min-w-0 rounded-[6px] border border-[#BFC9C1] bg-white p-4 sm:p-5 lg:col-span-7">
           <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <h2 className="text-base font-semibold text-[#191C1A]">Issued ticket passes</h2>
             <div className="flex flex-wrap gap-1.5">
@@ -406,19 +406,19 @@ export default function ScannerPage() {
                     key={p.id}
                     className="flex flex-col justify-between gap-3 p-3.5 sm:flex-row sm:items-center"
                   >
-                    <div className="space-y-0.5">
+                    <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="tabular-mono rounded-[4px] border border-[#DBE5DD] bg-[#F2F4F0] px-2 py-0.5 text-xs font-semibold text-[#191C1A]">
                           {p.ticketCode}
                         </span>
-                        <span className="text-sm font-semibold text-[#191C1A]">
+                        <span className="break-words text-sm font-semibold text-[#191C1A]">
                           {p.userName ?? `User #${p.userId}`}
                         </span>
                         <span className="text-xs text-[#404943]">
                           · {p.tickets} {p.tickets === 1 ? "ticket" : "tickets"}
                         </span>
                       </div>
-                      <p className="text-xs text-[#404943]">
+                      <p className="break-words text-xs text-[#404943]">
                         {p.event.name} ({p.event.eventCode})
                         {p.userEmail ? ` · ${p.userEmail}` : ""}
                       </p>
