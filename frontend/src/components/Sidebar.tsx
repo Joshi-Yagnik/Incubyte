@@ -1,4 +1,4 @@
-import { Calendar, Camera, LogOut, Menu, ShieldCheck, Ticket, X } from "lucide-react";
+import { Calendar, Camera, LogOut, MapPin, Menu, ShieldCheck, Ticket, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -28,6 +28,7 @@ export default function Sidebar() {
     isAdmin
       ? { to: "/scan", label: "Camera scanner", icon: Camera }
       : { to: "/bookings", label: "My bookings", icon: Ticket },
+    { to: "/map", label: "Event map", icon: MapPin },
   ];
 
   const renderLinks = (onNavigate?: () => void) =>
@@ -40,13 +41,16 @@ export default function Sidebar() {
           to={item.to}
           aria-current={active ? "page" : undefined}
           onClick={onNavigate}
-          className={`flex min-h-11 items-center gap-3 rounded-[4px] px-3 py-2 text-sm font-semibold transition-colors duration-120 ease-out ${
+          className={`flex min-h-11 items-center gap-3 rounded-[6px] px-3 py-2 text-sm font-semibold transition-colors duration-120 ease-out ${
             active
-              ? "bg-[#00462D] text-white"
-              : "text-[#404943] hover:bg-[#F2F4F0] hover:text-[#191C1A]"
+              ? "border border-[#256D52] bg-[#124B36] text-white shadow-sm"
+              : "border border-transparent text-[#B8D8CA] hover:bg-[#0D3C2B] hover:text-white"
           }`}
         >
-          <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#95D4B2]" : "text-[#707973]"}`} aria-hidden="true" />
+          <Icon
+            className={`h-4 w-4 shrink-0 ${active ? "text-[#6EE7B7]" : "text-[#7BB59D]"}`}
+            aria-hidden="true"
+          />
           <span>{item.label}</span>
         </Link>
       );
@@ -54,23 +58,25 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* Desktop Sticky Left Sidebar */}
+      {/* Desktop Sticky Deep-Forest Left Sidebar */}
       <aside
         aria-label="Sidebar"
-        className="hidden border-r border-[#BFC9C1] bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between"
+        className="hidden border-r border-[#164A37] bg-[#062B1E] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between"
       >
         <div>
-          <div className="flex h-16 items-center gap-2.5 border-b border-[#ECEFEA] px-5">
+          <div className="flex h-16 items-center gap-2.5 border-b border-[#164A37] px-5">
             <Link
               to="/"
-              className="flex items-center gap-2.5 text-[#191C1A] transition-colors duration-120 ease-out hover:text-[#00462D]"
+              className="flex items-center gap-2.5 text-white transition-opacity duration-120 ease-out hover:opacity-90"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#00462D] text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#158059] text-white shadow-sm">
                 <Ticket className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-base font-bold leading-5 tracking-[-0.02em]">Stagepass</p>
-                <p className="text-[11px] font-medium text-[#707973]">
+                <p className="text-base font-bold leading-5 tracking-[-0.02em] text-white">
+                  Stagepass
+                </p>
+                <p className="text-[11px] font-medium text-[#86BFA7]">
                   {isAdmin ? "Admin Console" : "Ticket Portal"}
                 </p>
               </div>
@@ -78,7 +84,7 @@ export default function Sidebar() {
           </div>
 
           <div className="p-4">
-            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#707973]">
+            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6EA890]">
               Navigation
             </p>
             <nav aria-label="Primary navigation" className="space-y-1.5">
@@ -87,18 +93,18 @@ export default function Sidebar() {
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-[#BFC9C1] bg-[#F8FAF6] p-4">
-          <div className="flex items-center gap-2.5 rounded-[4px] border border-[#BFC9C1] bg-white p-2.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00462D] text-xs font-semibold text-white">
+        <div className="space-y-3 border-t border-[#164A37] bg-[#052318] p-4">
+          <div className="flex items-center gap-2.5 rounded-[6px] border border-[#1B5741] bg-[#0B3A28] p-2.5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#158059] text-xs font-semibold text-white">
               {getInitials(user.name)}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-[#191C1A]">{user.name}</p>
-              <p className="truncate text-[11px] text-[#707973]">{user.email}</p>
+              <p className="truncate text-xs font-semibold text-white">{user.name}</p>
+              <p className="truncate text-[11px] text-[#86BFA7]">{user.email}</p>
             </div>
             <span
               className={`tabular-mono inline-flex shrink-0 items-center gap-1 rounded-[4px] px-1.5 py-0.5 text-[10px] font-medium uppercase ${
-                isAdmin ? "bg-[#EAF3EB] text-[#003824]" : "bg-[#ECEFEA] text-[#404943]"
+                isAdmin ? "bg-[#175B43] text-[#A7F3D0]" : "bg-[#124B36] text-[#B8D8CA]"
               }`}
             >
               {isAdmin && <ShieldCheck className="h-3 w-3" aria-hidden="true" />}
@@ -109,7 +115,7 @@ export default function Sidebar() {
           <button
             type="button"
             onClick={logout}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-xs font-semibold text-[#404943] transition-colors duration-120 ease-out hover:bg-[#ECEFEA] hover:text-[#191C1A]"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[6px] border border-[#1E5C45] bg-transparent px-3 py-2 text-xs font-semibold text-[#D6EDE2] transition-colors duration-120 ease-out hover:bg-[#0F4733] hover:text-white"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Sign out
@@ -117,15 +123,15 @@ export default function Sidebar() {
         </div>
       </aside>
 
-      {/* Mobile & Tablet Top Header + Collapsible Sidebar Drawer */}
-      <header className="sticky top-0 z-30 border-b border-[#BFC9C1] bg-white lg:hidden">
+      {/* Mobile & Tablet Dark Top Header + Collapsible Drawer */}
+      <header className="sticky top-0 z-30 border-b border-[#164A37] bg-[#062B1E] text-white lg:hidden">
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 text-[#191C1A]"
+            className="flex items-center gap-2 text-white"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#00462D] text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#158059] text-white">
               <Ticket className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="text-[18px] font-semibold leading-6 tracking-[-0.1px]">
@@ -134,7 +140,7 @@ export default function Sidebar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#00462D] text-xs font-semibold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#158059] text-xs font-semibold text-white">
               {getInitials(user.name)}
             </span>
             <button
@@ -142,7 +148,7 @@ export default function Sidebar() {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#BFC9C1] bg-white text-[#191C1A] hover:bg-[#ECEFEA]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#1E5C45] bg-[#0B3A28] text-white hover:bg-[#124B36]"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -154,15 +160,15 @@ export default function Sidebar() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-[#BFC9C1] bg-white px-4 py-4">
-            <div className="mb-3 flex items-center justify-between rounded-[4px] border border-[#BFC9C1] bg-[#F2F4F0] px-3 py-2">
+          <div className="border-t border-[#164A37] bg-[#062B1E] px-4 py-4">
+            <div className="mb-3 flex items-center justify-between rounded-[6px] border border-[#1B5741] bg-[#0B3A28] px-3 py-2">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#191C1A]">{user.name}</p>
-                <p className="truncate text-xs text-[#707973]">{user.email}</p>
+                <p className="truncate text-sm font-semibold text-white">{user.name}</p>
+                <p className="truncate text-xs text-[#86BFA7]">{user.email}</p>
               </div>
               <span
                 className={`tabular-mono inline-flex shrink-0 items-center gap-1 rounded-[4px] px-2 py-0.5 text-[11px] font-medium uppercase ${
-                  isAdmin ? "bg-[#EAF3EB] text-[#003824]" : "bg-[#E1E3DF] text-[#404943]"
+                  isAdmin ? "bg-[#175B43] text-[#A7F3D0]" : "bg-[#124B36] text-[#B8D8CA]"
                 }`}
               >
                 {isAdmin && <ShieldCheck className="h-3 w-3" aria-hidden="true" />}
@@ -179,7 +185,7 @@ export default function Sidebar() {
                   setMobileOpen(false);
                   logout();
                 }}
-                className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#BFC9C1] bg-white px-3 py-2 text-sm font-semibold text-[#404943] hover:bg-[#ECEFEA] hover:text-[#191C1A]"
+                className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-[6px] border border-[#1E5C45] bg-[#0B3A28] px-3 py-2 text-sm font-semibold text-[#D6EDE2] hover:bg-[#124B36] hover:text-white"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Sign out
