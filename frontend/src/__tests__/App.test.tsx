@@ -74,7 +74,7 @@ describe("Event Ticket Booking SPA", () => {
     render(<App />);
 
     await user.type(screen.getByLabelText(/email/i), "alice@example.com");
-    await user.type(screen.getByLabelText(/password/i), "Password123!");
+    await user.type(screen.getByLabelText(/^password$/i), "Password123!");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     expect(await screen.findByText("Indie Rock Fest")).toBeInTheDocument();
@@ -346,7 +346,7 @@ describe("Event Ticket Booking SPA", () => {
     render(<App />);
     await user.type(screen.getByLabelText(/full name/i), "New Member");
     await user.type(screen.getByLabelText(/email/i), "member@example.com");
-    await user.type(screen.getByLabelText(/password/i), "Secret123!");
+    await user.type(screen.getByLabelText(/^password$/i), "Secret123!");
     await user.click(screen.getByRole("button", { name: /^register$/i }));
 
     await waitFor(() =>
