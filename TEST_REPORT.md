@@ -4,10 +4,10 @@
 
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
-| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 36.92s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`), 96% coverage |
-| Frontend SPA Component & Flow Tests | `vitest run` | **10 passed, 0 failed** | 37.71s | Vitest 3.2.7, React Testing Library + jsdom (sidebar shell + INR `en-IN` checks) |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 2.90s | Zero TypeScript or bundler errors (`index-BOJBHrgR.js` 487.07 kB) |
-| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 12s | Desktop (`1366×860` sidebar + `₹`) & Mobile (`375×812` drawer + `/scan`) verified with 0 overflow & 0 errors |
+| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 33.61s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`), 96% coverage |
+| Frontend SPA Component & Flow Tests | `vitest run` | **12 passed, 0 failed** | 27.96s | Vitest 3.2.7, React Testing Library + jsdom (dark sidebar, card steppers, INR, & Map View) |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 3.20s | Zero TypeScript or bundler errors (`index-BPgFe3Z5.js` 511.47 kB) |
+| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 15s | Desktop (`1366×860` + `/map`) & Mobile (`375×812` drawer + `/scan` + `/map`) with 0 overflow & 0 errors |
 
 ---
 
@@ -101,7 +101,7 @@ TOTAL                                          613     24    96%
 
 ---
 
-## 2. Frontend Test Cases (`10/10 Passed`)
+## 2. Frontend Test Cases (`12/12 Passed`)
 
 Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 1. `allows a user to log in and displays upcoming events with proper Book button states` — **PASSED**
@@ -114,6 +114,8 @@ Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 8. `provides an accessible mobile navigation menu toggle for small screens` — **PASSED**
 9. `supports Login As quick admin fill and password visibility toggle on the login page` — **PASSED**
 10. `formats ticket prices in Indian Rupees with en-IN grouping` — **PASSED**
+11. `renders event category artwork, seat progress bar, quantity steppers, and breadcrumb bar` — **PASSED**
+12. `switches to interactive Event Map View with clickable venue pins, directions, and booking` — **PASSED**
 
 ---
 
@@ -126,5 +128,6 @@ Verified live against Docker Django (`127.0.0.1:8000`) + PostgreSQL 16 (`127.0.0
 - Ticket booking (`SPT-2027` sold out -> disabled `Sold out` button; upcoming booking priced in INR `₹` with unique 8-digit pass code)
 - My Bookings view (`/bookings`), `View QR pass` modal rendering QR SVG + pass code, & booking cancellation (`SPT-2027` marked `cancelled`)
 - Admin Camera scanner (`/scan`) verifying valid QR pass code once (`Entry confirmed`) and updating issued passes table
-- Mobile (`375×812`) layout audit confirming `scrollWidth <= innerWidth` (zero horizontal overflow) across `/login`, `/register`, `/`, open mobile menu drawer, `/bookings`, QR pass modal, and `/scan`
+- Interactive Event Map View (`/map`) displaying clickable numbered pins, pan/zoom controls, floating venue details, booking action, and Google Maps directions
+- Mobile (`375×812`) layout audit confirming `scrollWidth <= innerWidth` (zero horizontal overflow) across `/login`, `/register`, `/`, open mobile menu drawer, `/bookings`, QR pass modal, `/scan`, and `/map`
 - Confirmed **0 browser console errors** and **0 page errors**.

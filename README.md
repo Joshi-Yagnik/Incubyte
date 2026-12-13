@@ -126,7 +126,7 @@ Open **http://localhost:5173** in your browser. Vite proxies `/api/*` requests d
   npm run build
   ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38` backend tests at `96%` coverage against PostgreSQL 16, `10/10` frontend UI tests, and `375x812` mobile responsiveness check).
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38` backend tests at `96%` coverage against PostgreSQL 16, `12/12` frontend UI tests, and `375x812` mobile responsiveness check).
 
 ---
 
@@ -140,6 +140,9 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38
 
 ### User Dashboard (Search, Booking & Sold-Out Disabled State)
 ![User Dashboard](./docs/screenshots/user-dashboard.png)
+
+### Interactive Event Map View
+![Interactive Event Map View](./docs/screenshots/event-map.png)
 
 ### My Bookings (Confirmed, Cancelled & Pass Codes)
 ![My Bookings Page](./docs/screenshots/my-bookings.png)
