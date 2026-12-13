@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import * as api from "../api/client";
+import { formatPrice } from "../utils/format";
 
 vi.mock("../api/client", () => ({
   loginUser: vi.fn(),
@@ -80,6 +81,9 @@ describe("Event Ticket Booking SPA", () => {
     expect(await screen.findByText("Indie Rock Fest")).toBeInTheDocument();
     expect(screen.getByText("Sold Out Gala")).toBeInTheDocument();
     expect(screen.getByText("Started Expo")).toBeInTheDocument();
+    expect(screen.getByText("₹80.00")).toBeInTheDocument();
+    expect(screen.getByLabelText(/min price \(₹\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/max price \(₹\)/i)).toBeInTheDocument();
 
     const bookButtons = screen.getAllByRole("button", { name: /book|sold out|started/i });
     expect(bookButtons[0]).toBeEnabled();
@@ -265,6 +269,7 @@ describe("Event Ticket Booking SPA", () => {
     expect(screen.getByText("Past Conference")).toBeInTheDocument();
     expect(screen.getByText("Checked In Gala")).toBeInTheDocument();
     expect(screen.getByText("11223344")).toBeInTheDocument();
+    expect(screen.getByText("₹160.00")).toBeInTheDocument();
 
     // Open QR pass modal for confirmed booking
     await user.click(screen.getAllByRole("button", { name: /view qr pass/i })[0]);
@@ -385,6 +390,7 @@ describe("Event Ticket Booking SPA", () => {
     render(<App />);
     await user.click(await screen.findByRole("button", { name: /add event/i }));
     const createDialog = screen.getByRole("dialog", { name: /create new event/i });
+    expect(within(createDialog).getByLabelText(/ticket price \(₹\)/i)).toBeInTheDocument();
     await user.type(within(createDialog).getByLabelText(/event code/i), "NEW-30");
     await user.type(within(createDialog).getByLabelText(/event name/i), "Winter Gala");
     await user.type(within(createDialog).getByLabelText(/^venue$/i), "City Hall");
@@ -502,5 +508,12 @@ describe("Event Ticket Booking SPA", () => {
       "admin@eventbook.local"
     );
     expect(passwordInput.value).toBe("Admin@12345");
+  });
+
+  it("formats ticket prices in Indian Rupees with en-IN grouping", () => {
+    expect(formatPrice(85)).toBe("₹85.00");
+    expect(formatPrice("1250.5")).toBe("₹1,250.50");
+    expect(formatPrice(100000)).toBe("₹1,00,000.00");
+    expect(formatPrice("invalid")).toBe("₹0.00");
   });
 });
