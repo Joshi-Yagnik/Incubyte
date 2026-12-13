@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
@@ -14,9 +14,9 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
     return <Navigate to="/login" replace />;
   }
   return (
-    <div className="min-h-screen bg-[#F8FAF6] text-[#191C1A]">
-      <Navbar />
-      {children}
+    <div className="min-h-screen bg-[#F8FAF6] text-[#191C1A] lg:flex">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );
 }
