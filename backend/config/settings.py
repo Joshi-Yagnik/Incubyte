@@ -2,8 +2,12 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+from dotenv import load_dotenv
+
+from config.db import build_database_config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
@@ -12,7 +16,7 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend").split(",")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -59,16 +63,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# File-backed SQLite database (no in-memory database)
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.environ.get("DATABASE_PATH", str(BASE_DIR / "db.sqlite3")),
-        "TEST": {
-            "NAME": str(BASE_DIR / "test_db.sqlite3"),
-        },
-    }
-}
+# Primary PostgreSQL configuration (set DB_ENGINE=sqlite for file-backed SQLite fallback)
+DATABASES = build_database_config(os.environ, BASE_DIR)
 
 AUTH_USER_MODEL = "accounts.User"
 
