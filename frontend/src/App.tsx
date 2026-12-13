@@ -6,6 +6,7 @@ import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import MyBookingsPage from "./pages/MyBookingsPage";
 import RegisterPage from "./pages/RegisterPage";
+import ScannerPage from "./pages/ScannerPage";
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { token } = useAuth();
@@ -18,6 +19,22 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
+}
+
+function BookingsRoute() {
+  const { isAdmin } = useAuth();
+  if (isAdmin) {
+    return <Navigate to="/scan" replace />;
+  }
+  return <MyBookingsPage />;
+}
+
+function AdminScannerRoute() {
+  const { isAdmin } = useAuth();
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+  return <ScannerPage />;
 }
 
 function PublicOnlyRoute({ children }: { children: ReactNode }) {
@@ -61,7 +78,15 @@ export default function App() {
             path="/bookings"
             element={
               <ProtectedRoute>
-                <MyBookingsPage />
+                <BookingsRoute />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/scan"
+            element={
+              <ProtectedRoute>
+                <AdminScannerRoute />
               </ProtectedRoute>
             }
           />

@@ -48,9 +48,14 @@ export type BookingStatus = "confirmed" | "cancelled";
 export interface BookingItem {
   id: number;
   userId: number;
+  userName?: string;
+  userEmail?: string;
   event: EventItem;
   tickets: number;
   totalPrice: number;
   bookedAt: string;
   status: BookingStatus;
+  ticketCode: string;
+  isUsed: boolean;
+  checkedInAt: string | null;
 }

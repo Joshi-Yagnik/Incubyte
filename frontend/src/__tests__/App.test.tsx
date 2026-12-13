@@ -264,7 +264,7 @@ describe("Event Ticket Booking SPA", () => {
     expect(screen.getByText("Cancelled Comedy")).toBeInTheDocument();
     expect(screen.getByText("Past Conference")).toBeInTheDocument();
     expect(screen.getByText("Checked In Gala")).toBeInTheDocument();
-    expect(screen.getByText(/11223344/)).toBeInTheDocument();
+    expect(screen.getByText("11223344")).toBeInTheDocument();
 
     // Open QR pass modal for confirmed booking
     await user.click(screen.getAllByRole("button", { name: /view qr pass/i })[0]);

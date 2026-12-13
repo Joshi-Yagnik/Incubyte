@@ -75,7 +75,7 @@ export default function DashboardPage() {
       );
       setFeedback({
         type: "success",
-        text: `Booked ${booking.tickets} ${booking.tickets === 1 ? "ticket" : "tickets"} for ${booking.event.name} (${formatPrice(booking.totalPrice)}).`,
+        text: `Booked ${booking.tickets} ${booking.tickets === 1 ? "ticket" : "tickets"} for ${booking.event.name} (${formatPrice(booking.totalPrice)}). Pass code: ${booking.ticketCode}.`,
       });
     } catch (err) {
       setFeedback({

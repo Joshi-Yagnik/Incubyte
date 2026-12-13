@@ -117,3 +117,14 @@ export function cancelBooking(id: number): Promise<BookingItem> {
     method: "POST",
   });
 }
+
+export function getAllPasses(): Promise<BookingItem[]> {
+  return request<BookingItem[]>("/api/bookings/passes");
+}
+
+export function scanTicketPass(ticketCode: string): Promise<BookingItem> {
+  return request<BookingItem>("/api/bookings/scan", {
+    method: "POST",
+    body: JSON.stringify({ ticketCode }),
+  });
+}

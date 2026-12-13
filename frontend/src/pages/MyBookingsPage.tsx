@@ -1,16 +1,20 @@
-import { CalendarClock, MapPin, Ticket, X } from "lucide-react";
+import { CalendarClock, MapPin, QrCode, Ticket, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cancelBooking, getMyBookings } from "../api/client";
+import QRPassModal from "../components/QRPassModal";
+import { useAuth } from "../context/AuthContext";
 import type { BookingItem } from "../types/api";
 import { formatConciseDate, formatPrice } from "../utils/format";
 
 type BookingFilter = "all" | "confirmed" | "cancelled";
 
 export default function MyBookingsPage() {
+  const { user } = useAuth();
   const [bookings, setBookings] = useState<BookingItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<BookingFilter>("all");
   const [pendingCancel, setPendingCancel] = useState<BookingItem | null>(null);
+  const [selectedPass, setSelectedPass] = useState<BookingItem | null>(null);
   const [cancellingId, setCancellingId] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
     null
@@ -77,7 +81,7 @@ export default function MyBookingsPage() {
             My bookings
           </h1>
           <p className="text-base text-[#404943]">
-            Manage your reserved tickets. Confirmed bookings can be cancelled anytime before an event starts.
+            View your single-use QR entry passes or cancel unused bookings before an event starts.
           </p>
         </div>
 
@@ -144,7 +148,7 @@ export default function MyBookingsPage() {
           {filteredBookings.map((booking) => {
             const eventStarted = new Date(booking.event.dateTime).getTime() <= Date.now();
             const isCancelled = booking.status === "cancelled";
-            const canCancel = !isCancelled && !eventStarted;
+            const canCancel = !isCancelled && !booking.isUsed && !eventStarted;
             const unitPriceAtBooking =
               booking.tickets > 0 ? Number(booking.totalPrice) / booking.tickets : 0;
 
@@ -155,9 +159,9 @@ export default function MyBookingsPage() {
               >
                 <div className="flex items-start gap-4 lg:col-span-6">
                   <div className="hidden h-20 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-[4px] border border-[#BFC9C1] bg-[#F2F4F0] text-center sm:flex">
-                    <Ticket className="h-5 w-5 text-[#00462D]" aria-hidden="true" />
-                    <span className="tabular-mono text-[11px] font-medium uppercase text-[#404943]">
-                      {booking.event.category}
+                    <QrCode className="h-5 w-5 text-[#00462D]" aria-hidden="true" />
+                    <span className="tabular-mono text-[11px] font-medium text-[#191C1A]">
+                      {booking.ticketCode}
                     </span>
                   </div>
 
@@ -175,6 +179,11 @@ export default function MyBookingsPage() {
                       >
                         {booking.status}
                       </span>
+                      {booking.isUsed && (
+                        <span className="rounded-[4px] bg-[#FFEDE3] px-2 py-0.5 text-xs font-semibold text-[#6E3900]">
+                          Checked in
+                        </span>
+                      )}
                     </div>
 
                     <h2 className="text-base font-semibold leading-[22px] text-[#191C1A]">
@@ -193,12 +202,12 @@ export default function MyBookingsPage() {
                     </div>
 
                     <p className="tabular-mono text-[13px] text-[#404943]">
-                      Booked {formatConciseDate(booking.bookedAt)}
+                      Pass code: {booking.ticketCode} · Booked {formatConciseDate(booking.bookedAt)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex justify-between gap-1 border-t border-[#BFC9C1] pt-3 lg:col-span-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+                <div className="flex justify-between gap-1 border-t border-[#BFC9C1] pt-3 lg:col-span-2 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
                   <span className="tabular-mono text-sm text-[#404943]">
                     {booking.tickets} {booking.tickets === 1 ? "ticket" : "tickets"} ×{" "}
                     {formatPrice(unitPriceAtBooking)}
@@ -208,7 +217,18 @@ export default function MyBookingsPage() {
                   </span>
                 </div>
 
-                <div className="flex lg:col-span-3 lg:justify-end">
+                <div className="flex flex-wrap items-center gap-2 lg:col-span-4 lg:justify-end">
+                  {!isCancelled && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPass(booking)}
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[4px] border border-[#00462D] bg-[#EAF3EB] px-3.5 py-2 text-sm font-semibold text-[#003824] transition-colors duration-120 ease-out hover:bg-[#00462D] hover:text-white"
+                    >
+                      <QrCode className="h-4 w-4" aria-hidden="true" />
+                      View QR pass
+                    </button>
+                  )}
+
                   {canCancel ? (
                     <button
                       type="button"
@@ -220,7 +240,11 @@ export default function MyBookingsPage() {
                     </button>
                   ) : (
                     <span className="text-[13px] text-[#404943]">
-                      {isCancelled ? "Tickets returned" : "Event already started"}
+                      {isCancelled
+                        ? "Tickets returned"
+                        : booking.isUsed
+                          ? "Entry completed"
+                          : "Event already started"}
                     </span>
                   )}
                 </div>
@@ -228,6 +252,14 @@ export default function MyBookingsPage() {
             );
           })}
         </section>
+      )}
+
+      {selectedPass && (
+        <QRPassModal
+          booking={selectedPass}
+          holderName={user?.name ?? selectedPass.userName ?? "Guest"}
+          onClose={() => setSelectedPass(null)}
+        />
       )}
 
       {pendingCancel && (

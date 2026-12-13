@@ -1,4 +1,4 @@
-import { LogOut, ShieldCheck, Ticket } from "lucide-react";
+import { Camera, LogOut, ShieldCheck, Ticket } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -46,13 +46,25 @@ export default function Navbar() {
             >
               Upcoming events
             </Link>
-            <Link
-              to="/bookings"
-              aria-current={pathname === "/bookings" ? "page" : undefined}
-              className={tabClass("/bookings")}
-            >
-              My bookings
-            </Link>
+
+            {isAdmin ? (
+              <Link
+                to="/scan"
+                aria-current={pathname === "/scan" ? "page" : undefined}
+                className={tabClass("/scan")}
+              >
+                <Camera className="h-4 w-4" aria-hidden="true" />
+                Camera scanner
+              </Link>
+            ) : (
+              <Link
+                to="/bookings"
+                aria-current={pathname === "/bookings" ? "page" : undefined}
+                className={tabClass("/bookings")}
+              >
+                My bookings
+              </Link>
+            )}
           </nav>
         </div>
 
