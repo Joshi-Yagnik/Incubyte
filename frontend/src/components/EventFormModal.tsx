@@ -25,7 +25,7 @@ export default function EventFormModal({ event, onClose, onSubmit }: EventFormMo
   const [venue, setVenue] = useState(event?.venue ?? "");
   const [category, setCategory] = useState(event?.category ?? "concert");
   const [dateTimeLocal, setDateTimeLocal] = useState(toLocalDateTimeInput(event?.dateTime));
-  const [ticketPrice, setTicketPrice] = useState(event ? String(event.ticketPrice) : "50.00");
+  const [ticketPrice, setTicketPrice] = useState(event ? String(event.ticketPrice) : "500.00");
   const [seatsAvailable, setSeatsAvailable] = useState(
     event ? String(event.seatsAvailable) : "100"
   );
@@ -154,7 +154,7 @@ export default function EventFormModal({ event, onClose, onSubmit }: EventFormMo
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="evt-price" className="mb-1 block text-xs font-semibold text-[#404943]">
-                Ticket price ($)
+                Ticket price (₹)
               </label>
               <input
                 id="evt-price"

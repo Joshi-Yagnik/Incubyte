@@ -132,7 +132,7 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
               htmlFor="filter-min-price"
               className="mb-1 block text-xs font-semibold text-[#404943]"
             >
-              Min price ($)
+              Min price (₹)
             </label>
             <input
               id="filter-min-price"
@@ -150,14 +150,14 @@ export default function SearchFilterBar({ onSearch, onReset, loading }: SearchFi
               htmlFor="filter-max-price"
               className="mb-1 block text-xs font-semibold text-[#404943]"
             >
-              Max price ($)
+              Max price (₹)
             </label>
             <input
               id="filter-max-price"
               type="number"
               min="0"
               step="0.01"
-              placeholder="500.00"
+              placeholder="5000.00"
               value={filters.maxPrice ?? ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, maxPrice: e.target.value }))}
               className={`${inputClass} tabular-mono`}

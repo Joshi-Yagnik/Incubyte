@@ -1,5 +1,13 @@
+const INR_NUMBER_FORMATTER = new Intl.NumberFormat("en-IN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 export function formatPrice(amount: number | string): string {
-  return `$${Number(amount).toFixed(2)}`;
+  const numeric = Number(amount);
+  const safe = Number.isFinite(numeric) ? numeric : 0;
+  const absFormatted = INR_NUMBER_FORMATTER.format(Math.abs(safe));
+  return safe < 0 ? `-₹${absFormatted}` : `₹${absFormatted}`;
 }
 
 export function formatConciseDate(iso: string): string {
