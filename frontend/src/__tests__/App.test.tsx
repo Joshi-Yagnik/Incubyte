@@ -516,4 +516,113 @@ describe("Event Ticket Booking SPA", () => {
     expect(formatPrice(100000)).toBe("₹1,00,000.00");
     expect(formatPrice("invalid")).toBe("₹0.00");
   });
+
+  it("renders event category artwork, seat progress bar, quantity steppers, and breadcrumb bar", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("auth_token", "jwt-token-123");
+    localStorage.setItem(
+      "auth_user",
+      JSON.stringify({ id: 1, name: "Priya", email: "priya@example.com", role: "user" })
+    );
+    mockedApi.listEvents.mockResolvedValue([
+      {
+        id: 10,
+        eventCode: "CON-2026",
+        name: "Symphony Under the Stars",
+        venue: "Royal Albert Hall",
+        category: "concert",
+        dateTime: futureDate,
+        ticketPrice: 85,
+        seatsAvailable: 10,
+      },
+    ]);
+
+    render(<App />);
+    expect(await screen.findByText("Symphony Under the Stars")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: /breadcrumb/i })).toBeInTheDocument();
+    expect(screen.getByText(/1\s+active\s+event/i)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /symphony under the stars/i })).toHaveAttribute(
+      "src",
+      "/images/concert.jpg"
+    );
+    expect(screen.getByRole("progressbar")).toBeInTheDocument();
+
+    const qtyInput = screen.getByLabelText(/tickets for symphony under the stars/i) as HTMLInputElement;
+    expect(qtyInput.value).toBe("1");
+    await user.click(
+      screen.getByRole("button", { name: /increase quantity for symphony under the stars/i })
+    );
+    expect(qtyInput.value).toBe("2");
+    await user.click(
+      screen.getByRole("button", { name: /decrease quantity for symphony under the stars/i })
+    );
+    expect(qtyInput.value).toBe("1");
+  });
+
+  it("switches to interactive Event Map View with clickable venue pins, directions, and booking", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("auth_token", "jwt-token-123");
+    localStorage.setItem(
+      "auth_user",
+      JSON.stringify({ id: 1, name: "Priya", email: "priya@example.com", role: "user" })
+    );
+
+    const events = [
+      {
+        id: 10,
+        eventCode: "CON-2026",
+        name: "Symphony Under the Stars",
+        venue: "Royal Albert Hall",
+        category: "concert",
+        dateTime: futureDate,
+        ticketPrice: 85,
+        seatsAvailable: 150,
+      },
+      {
+        id: 20,
+        eventCode: "THR-2027",
+        name: "The Glass Conservatory",
+        venue: "Geary Stage Theatre",
+        category: "theatre",
+        dateTime: futureDate,
+        ticketPrice: 64,
+        seatsAvailable: 75,
+      },
+    ];
+    mockedApi.listEvents.mockResolvedValue(events);
+    mockedApi.bookEvent.mockResolvedValue({
+      id: 77,
+      userId: 1,
+      event: { ...events[1], seatsAvailable: 74 },
+      tickets: 1,
+      totalPrice: 64,
+      bookedAt: new Date().toISOString(),
+      status: "confirmed",
+      ticketCode: "77889900",
+      isUsed: false,
+      checkedInAt: null,
+    });
+
+    render(<App />);
+    expect(await screen.findByText("Symphony Under the Stars")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: /event map/i }));
+    expect(
+      await screen.findByRole("heading", { name: /upcoming events — map view/i })
+    ).toBeInTheDocument();
+
+    const mapRegion = screen.getByRole("region", { name: /interactive venue map/i });
+    expect(mapRegion).toBeInTheDocument();
+
+    await user.click(within(mapRegion).getByRole("button", { name: /the glass conservatory/i }));
+    const popup = screen.getByRole("region", { name: /selected venue details/i });
+    expect(within(popup).getByText(/₹64\.00/i)).toBeInTheDocument();
+    expect(within(popup).getByRole("link", { name: /get directions/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("Geary%20Stage%20Theatre")
+    );
+
+    await user.click(within(popup).getByRole("button", { name: /book tickets/i }));
+    await waitFor(() => expect(mockedApi.bookEvent).toHaveBeenCalledWith(20, 1));
+  });
 });
