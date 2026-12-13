@@ -478,6 +478,7 @@ describe("Event Ticket Booking SPA", () => {
 
     render(<App />);
     expect(await screen.findByRole("heading", { name: /upcoming events/i })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: /sidebar/i })).toBeInTheDocument();
 
     const menuButton = screen.getByRole("button", { name: /toggle navigation menu/i });
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
