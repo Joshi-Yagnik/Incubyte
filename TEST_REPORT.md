@@ -5,9 +5,9 @@
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
 | Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 35.81s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`) |
-| Frontend SPA Component & Flow Tests | `vitest run` | **7 passed, 0 failed** | 48.40s | Vitest 3.2.7, React Testing Library + jsdom |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 22.97s | Zero TypeScript or bundler errors |
-| Live Full-Stack Browser E2E Check | Chrome (`playwright-core`) | **Passed** | 25s | 0 console errors, 0 page errors across all 6 screens |
+| Frontend SPA Component & Flow Tests | `vitest run` | **8 passed, 0 failed** | 49.44s | Vitest 3.2.7, React Testing Library + jsdom |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 23.15s | Zero TypeScript or bundler errors |
+| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 13s | Desktop (`1366×860`) & Mobile (`375×812`) verified with 0 overflow & 0 errors |
 
 ---
 
@@ -101,7 +101,7 @@ TOTAL                                          613     24    96%
 
 ---
 
-## 2. Frontend Test Cases (`7/7 Passed`)
+## 2. Frontend Test Cases (`8/8 Passed`)
 
 Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 1. `allows a user to log in and displays upcoming events with proper Book button states` — **PASSED**
@@ -111,16 +111,18 @@ Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 5. `allows new user registration from the register page` — **PASSED**
 6. `allows admin to create, edit, and delete an event through modals` — **PASSED**
 7. `replaces My bookings with Camera scanner for admin users and verifies QR ticket codes once` — **PASSED**
+8. `provides an accessible mobile navigation menu toggle for small screens` — **PASSED**
 
 ---
 
-## 3. Live End-to-End Verification
+## 3. Live End-to-End & Mobile Verification
 
-Verified live against Docker Django (`127.0.0.1:8000`) + PostgreSQL 16 (`127.0.0.1:5433`) + Vite (`127.0.0.1:5173`) using headless Google Chrome across all 6 screens:
+Verified live against Docker Django (`127.0.0.1:8000`) + PostgreSQL 16 (`127.0.0.1:5433`) + Vite (`127.0.0.1:5173`) using headless Google Chrome across desktop (`1366×860`) and mobile (`375×812`) viewports:
 - Sign-in flow (`/login`) as seeded Admin (`admin@eventbook.local`) and verification that `My bookings` is replaced with `Camera scanner` for admin
 - Admin event creation modal (`CON-2027`, `TECH-2027`, `SPT-2027`) and `Add seats` modal (`120 -> 150`)
 - Standard user registration (`/register`)
 - Ticket booking (`SPT-2027` sold out -> disabled `Sold out` button; `CON-2027` booked `2` seats -> `$170.00` with unique 8-digit pass code)
 - My Bookings view (`/bookings`), `View QR pass` modal rendering QR SVG + pass code, & booking cancellation (`SPT-2027` marked `cancelled`)
 - Admin Camera scanner (`/scan`) verifying valid QR pass code once (`Entry confirmed`) and updating issued passes table
+- Mobile (`375×812`) layout audit confirming `scrollWidth <= innerWidth` (zero horizontal overflow) across `/login`, `/register`, `/`, open mobile menu drawer, `/bookings`, QR pass modal, and `/scan`
 - Confirmed **0 browser console errors** and **0 page errors**.

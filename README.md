@@ -126,7 +126,7 @@ Open **http://localhost:5173** in your browser. Vite proxies `/api/*` requests d
   npm run build
   ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38` backend tests at `96%` coverage against PostgreSQL 16, `7/7` frontend UI tests).
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38` backend tests at `96%` coverage against PostgreSQL 16, `8/8` frontend UI tests, and `375x812` mobile responsiveness check).
 
 ---
 
@@ -149,6 +149,10 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38
 
 ### Admin Camera Ticket Scanner
 ![Admin Camera Scanner](./docs/screenshots/admin-scanner.png)
+
+### Mobile Responsive Views (`375×812`)
+![Mobile Dashboard & Navigation](./docs/screenshots/mobile-dashboard.png)
+![Mobile Camera Scanner](./docs/screenshots/mobile-scanner.png)
 
 ---
 
