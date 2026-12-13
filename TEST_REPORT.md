@@ -4,10 +4,10 @@
 
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
-| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 35.81s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`) |
-| Frontend SPA Component & Flow Tests | `vitest run` | **9 passed, 0 failed** | 82.88s | Vitest 3.2.7, React Testing Library + jsdom |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 18.98s | Zero TypeScript or bundler errors |
-| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 13s | Desktop (`1366×860`) & Mobile (`375×812`) verified with 0 overflow & 0 errors |
+| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 32.39s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`), 96% coverage |
+| Frontend SPA Component & Flow Tests | `vitest run` | **9 passed, 0 failed** | 10.83s | Vitest 3.2.7, React Testing Library + jsdom (includes responsive sidebar shell test) |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 3.13s | Zero TypeScript or bundler errors (`index-DLT-kjEU.js` 486.90 kB) |
+| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 10s | Desktop (`1366×860` sidebar) & Mobile (`375×812` drawer + `/scan`) verified with 0 overflow & 0 errors |
 
 ---
 
