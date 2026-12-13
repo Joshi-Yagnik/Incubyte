@@ -466,4 +466,23 @@ describe("Event Ticket Booking SPA", () => {
     await waitFor(() => expect(mockedApi.scanTicketPass).toHaveBeenCalledWith("84920317"));
     expect(await screen.findByText(/entry confirmed/i)).toBeInTheDocument();
   });
+
+  it("provides an accessible mobile navigation menu toggle for small screens", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("auth_token", "jwt-token-123");
+    localStorage.setItem(
+      "auth_user",
+      JSON.stringify({ id: 1, name: "Alice", email: "alice@example.com", role: "user" })
+    );
+    mockedApi.listEvents.mockResolvedValue([]);
+
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: /upcoming events/i })).toBeInTheDocument();
+
+    const menuButton = screen.getByRole("button", { name: /toggle navigation menu/i });
+    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    await user.click(menuButton);
+    expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("navigation", { name: /mobile navigation/i })).toBeInTheDocument();
+  });
 });
