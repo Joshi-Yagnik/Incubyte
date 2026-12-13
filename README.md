@@ -16,18 +16,20 @@ A full-stack Event Ticket Booking System built using **Test-Driven Development (
   - `POST /api/events` *(Admin only)* — Create a new event with unique `eventCode`.
   - `PUT /api/events/:id` *(Admin only)* — Update event details while enforcing unique `eventCode`.
   - `DELETE /api/events/:id` *(Admin only)* — Delete an event.
-- **Bookings Endpoints (Protected)**:
-  - `POST /api/events/:id/book` — Book `{ "tickets": N }` tickets for an upcoming event. Enforces whole-number `>= 1`, available seat bounds, and rejects past events. Stores frozen `totalPrice` at booking time, `bookedAt`, and `status`.
+- **Bookings & One-Time QR Check-In Endpoints (Protected)**:
+  - `POST /api/events/:id/book` — Book `{ "tickets": N }` tickets for an upcoming event. Enforces whole-number `>= 1`, available seat bounds, and rejects past events. Stores frozen `totalPrice` at booking time, `bookedAt`, `status`, and a unique 8-digit `ticketCode`.
   - `POST /api/events/:id/add-seats` *(Admin only)* — Add `{ "seats": N }` seats to an event.
-  - `GET /api/bookings/me` — View the logged-in user's bookings.
-  - `POST /api/bookings/:id/cancel` — Cancel a booking (allowed only for the booking owner, only before the event starts, and only once; returns tickets to `seatsAvailable`).
+  - `GET /api/bookings/me` — View the logged-in user's bookings and single-use QR pass codes.
+  - `POST /api/bookings/:id/cancel` — Cancel an unused booking (allowed only for the booking owner, only before the event starts and before check-in, and only once; returns tickets to `seatsAvailable`).
+  - `GET /api/bookings/passes` *(Admin only)* — View all issued ticket codes and live check-in state.
+  - `POST /api/bookings/scan` *(Admin only)* — Verify `{ "ticketCode": "..." }` and mark the QR pass as used once (rejects duplicate scans or cancelled passes with `409`).
 
 ### Frontend SPA (HTML5, CSS3, Tailwind CSS, React)
 - User registration and login views.
 - Upcoming events dashboard with search & multi-criteria filter controls.
-- Ticket quantity selector and **Book** button per event (automatically disabled when sold out or after the event starts).
-- **My Bookings** page displaying booking history and a **Cancel Booking** button only on cancellable bookings.
-- **Admin UI** (visible for admin accounts) to create, edit, delete events, and add seats.
+- Ticket quantity selector and **Book tickets** button per event (automatically disabled when sold out or after the event starts).
+- **My Bookings** page displaying booking history, unique ticket codes, a **View QR pass** modal (`Stagepass Entry Ticket`), and a **Cancel booking** button only on cancellable unused bookings.
+- **Admin UI** (visible for admin accounts) to create, edit, delete events, add seats, and access the **Camera scanner** page (replacing **My bookings** in the admin navbar) to scan QR passes via live camera or manual code entry.
 
 ---
 
@@ -124,7 +126,7 @@ Open **http://localhost:5173** in your browser. Vite proxies `/api/*` requests d
   npm run build
   ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`34/34` backend tests at `96%` coverage against PostgreSQL 16, `6/6` frontend UI tests).
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`38/38` backend tests at `96%` coverage against PostgreSQL 16, `7/7` frontend UI tests).
 
 ---
 
@@ -139,8 +141,14 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full recorded test report (`34/34
 ### User Dashboard (Search, Booking & Sold-Out Disabled State)
 ![User Dashboard](./docs/screenshots/user-dashboard.png)
 
-### My Bookings (Confirmed & Cancelled Bookings)
+### My Bookings (Confirmed, Cancelled & Pass Codes)
 ![My Bookings Page](./docs/screenshots/my-bookings.png)
+
+### Single-Use QR Entry Pass Modal
+![QR Entry Pass Modal](./docs/screenshots/qr-pass-modal.png)
+
+### Admin Camera Ticket Scanner
+![Admin Camera Scanner](./docs/screenshots/admin-scanner.png)
 
 ---
 
