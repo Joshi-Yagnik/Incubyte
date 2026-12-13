@@ -4,14 +4,19 @@
 
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
-| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **31 passed, 0 failed** | 98.40s | Python 3.14.0, Django 6.1.4, file-backed SQLite (`test_db.sqlite3`) |
+| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **34 passed, 0 failed** | 27.53s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`) |
 | Frontend SPA Component & Flow Tests | `vitest run` | **6 passed, 0 failed** | 31.56s | Vitest 3.2.7, React Testing Library + jsdom |
 | Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 6.30s | Zero TypeScript or bundler errors |
 | Live Full-Stack Browser E2E Check | Chrome (`playwright-core`) | **Passed** | 59s | 0 console errors, 0 page errors across all flows |
 
 ---
 
-## 1. Backend Test Cases (`31/31 Passed`)
+## 1. Backend Test Cases (`34/34 Passed`)
+
+### Database Configuration (`backend/tests/test_db_config.py` — 3 tests)
+- `test_defaults_to_postgresql_configuration` — **PASSED**
+- `test_parses_database_url_for_postgresql` — **PASSED**
+- `test_supports_explicit_sqlite_fallback` — **PASSED**
 
 ### Authentication & Admin Seeding (`backend/tests/test_auth.py` — 7 tests)
 - `test_register_creates_user_and_returns_jwt` — **PASSED**
@@ -70,8 +75,10 @@ bookings/serializers.py                         12      0   100%
 bookings/services.py                            51      0   100%
 bookings/urls.py                                 3      0   100%
 bookings/views.py                               22      0   100%
+config/__init__.py                               0      0   100%
+config/db.py                                    13      0   100%
 config/exceptions.py                            42      9    79%   17, 43, 46-52
-config/settings.py                              25      0   100%
+config/settings.py                              28      0   100%
 config/urls.py                                   3      0   100%
 events/admin.py                                  6      0   100%
 events/apps.py                                   4      0   100%
@@ -83,7 +90,7 @@ events/urls.py                                   4      0   100%
 events/validators.py                            46      6    87%   21, 33, 47, 58-59, 67
 events/views.py                                 37      0   100%
 --------------------------------------------------------------------------
-TOTAL                                          549     24    96%
+TOTAL                                          565     24    96%
 ```
 
 ---
@@ -102,7 +109,7 @@ Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 
 ## 3. Live End-to-End Verification
 
-Verified live against Django (`127.0.0.1:8000`) + Vite (`127.0.0.1:5173`) + SQLite (`backend/db.sqlite3`) using headless Google Chrome:
+Verified live against Docker Django (`127.0.0.1:8000`) + PostgreSQL 16 (`127.0.0.1:5433`) + Vite (`127.0.0.1:5173`) (full-stack API smoke test) and headless Google Chrome across all views:
 - Sign-in flow (`/login`) as seeded Admin (`admin@eventbook.local`)
 - Admin event creation modal (`CON-2027`, `TECH-2027`, `SPT-2027`) and `Add Seats` modal (`120 -> 150`)
 - Standard user registration (`/register`)
