@@ -485,4 +485,21 @@ describe("Event Ticket Booking SPA", () => {
     expect(menuButton).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("navigation", { name: /mobile navigation/i })).toBeInTheDocument();
   });
+
+  it("supports Login As quick admin fill and password visibility toggle on the login page", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const passwordInput = screen.getByLabelText(/^password$/i) as HTMLInputElement;
+    expect(passwordInput.type).toBe("password");
+
+    await user.click(screen.getByRole("button", { name: /show password/i }));
+    expect(passwordInput.type).toBe("text");
+
+    await user.click(screen.getByRole("button", { name: /^admin$/i }));
+    expect((screen.getByLabelText(/email/i) as HTMLInputElement).value).toBe(
+      "admin@eventbook.local"
+    );
+    expect(passwordInput.value).toBe("Admin@12345");
+  });
 });
