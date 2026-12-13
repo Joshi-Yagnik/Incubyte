@@ -1,4 +1,4 @@
-"""Booking domain model storing immutable ticket count and total price at booking time."""
+"""Booking domain model storing immutable ticket count, total price, and one-time QR pass code."""
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -7,7 +7,7 @@ from events.models import Event
 
 
 class Booking(models.Model):
-    """Represents a user's ticket booking for an event."""
+    """Represents a user's ticket booking and one-time entry pass for an event."""
 
     class Status(models.TextChoices):
         CONFIRMED = "confirmed", "Confirmed"
@@ -31,9 +31,15 @@ class Booking(models.Model):
         choices=Status.choices,
         default=Status.CONFIRMED,
     )
+    ticket_code = models.CharField(max_length=16, unique=True)
+    is_used = models.BooleanField(default=False)
+    checked_in_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-booked_at", "-id"]
 
     def __str__(self) -> str:
-        return f"Booking #{self.pk} ({self.status}) - {self.tickets}x {self.event.event_code}"
+        return (
+            f"Booking #{self.pk} [{self.ticket_code}] ({self.status}) - "
+            f"{self.tickets}x {self.event.event_code}"
+        )
