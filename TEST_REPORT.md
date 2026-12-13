@@ -5,8 +5,8 @@
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
 | Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 35.81s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`) |
-| Frontend SPA Component & Flow Tests | `vitest run` | **8 passed, 0 failed** | 49.44s | Vitest 3.2.7, React Testing Library + jsdom |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 23.15s | Zero TypeScript or bundler errors |
+| Frontend SPA Component & Flow Tests | `vitest run` | **9 passed, 0 failed** | 82.88s | Vitest 3.2.7, React Testing Library + jsdom |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 18.98s | Zero TypeScript or bundler errors |
 | Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 13s | Desktop (`1366×860`) & Mobile (`375×812`) verified with 0 overflow & 0 errors |
 
 ---
@@ -101,7 +101,7 @@ TOTAL                                          613     24    96%
 
 ---
 
-## 2. Frontend Test Cases (`8/8 Passed`)
+## 2. Frontend Test Cases (`9/9 Passed`)
 
 Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 1. `allows a user to log in and displays upcoming events with proper Book button states` — **PASSED**
@@ -112,6 +112,7 @@ Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 6. `allows admin to create, edit, and delete an event through modals` — **PASSED**
 7. `replaces My bookings with Camera scanner for admin users and verifies QR ticket codes once` — **PASSED**
 8. `provides an accessible mobile navigation menu toggle for small screens` — **PASSED**
+9. `supports Login As quick admin fill and password visibility toggle on the login page` — **PASSED**
 
 ---
 
