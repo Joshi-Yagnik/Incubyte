@@ -4,10 +4,10 @@
 
 | Suite | Runner | Result | Duration | Notes |
 | --- | --- | --- | --- | --- |
-| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 32.39s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`), 96% coverage |
-| Frontend SPA Component & Flow Tests | `vitest run` | **9 passed, 0 failed** | 10.83s | Vitest 3.2.7, React Testing Library + jsdom (includes responsive sidebar shell test) |
-| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 3.13s | Zero TypeScript or bundler errors (`index-DLT-kjEU.js` 486.90 kB) |
-| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 10s | Desktop (`1366×860` sidebar) & Mobile (`375×812` drawer + `/scan`) verified with 0 overflow & 0 errors |
+| Backend API & Business Rules | `pytest -v --cov=. --cov-report=term-missing` | **38 passed, 0 failed** | 36.92s | Python 3.13.18 (Docker), Django 6.1.4, PostgreSQL 16 (`stagepass-postgres`), 96% coverage |
+| Frontend SPA Component & Flow Tests | `vitest run` | **10 passed, 0 failed** | 37.71s | Vitest 3.2.7, React Testing Library + jsdom (sidebar shell + INR `en-IN` checks) |
+| Frontend Type Check & Production Build | `tsc -b && vite build` | **Passed** | 2.90s | Zero TypeScript or bundler errors (`index-BOJBHrgR.js` 487.07 kB) |
+| Live Full-Stack Browser E2E & Mobile Check | Chrome (`playwright-core`) | **Passed** | 12s | Desktop (`1366×860` sidebar + `₹`) & Mobile (`375×812` drawer + `/scan`) verified with 0 overflow & 0 errors |
 
 ---
 
@@ -101,7 +101,7 @@ TOTAL                                          613     24    96%
 
 ---
 
-## 2. Frontend Test Cases (`9/9 Passed`)
+## 2. Frontend Test Cases (`10/10 Passed`)
 
 Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 1. `allows a user to log in and displays upcoming events with proper Book button states` — **PASSED**
@@ -113,6 +113,7 @@ Suite: `frontend/src/__tests__/App.test.tsx` (API client mocked via Vitest):
 7. `replaces My bookings with Camera scanner for admin users and verifies QR ticket codes once` — **PASSED**
 8. `provides an accessible mobile navigation menu toggle for small screens` — **PASSED**
 9. `supports Login As quick admin fill and password visibility toggle on the login page` — **PASSED**
+10. `formats ticket prices in Indian Rupees with en-IN grouping` — **PASSED**
 
 ---
 
@@ -122,7 +123,7 @@ Verified live against Docker Django (`127.0.0.1:8000`) + PostgreSQL 16 (`127.0.0
 - Sign-in flow (`/login`) as seeded Admin (`admin@eventbook.local`) and verification that `My bookings` is replaced with `Camera scanner` for admin
 - Admin event creation modal (`CON-2027`, `TECH-2027`, `SPT-2027`) and `Add seats` modal (`120 -> 150`)
 - Standard user registration (`/register`)
-- Ticket booking (`SPT-2027` sold out -> disabled `Sold out` button; `CON-2027` booked `2` seats -> `$170.00` with unique 8-digit pass code)
+- Ticket booking (`SPT-2027` sold out -> disabled `Sold out` button; upcoming booking priced in INR `₹` with unique 8-digit pass code)
 - My Bookings view (`/bookings`), `View QR pass` modal rendering QR SVG + pass code, & booking cancellation (`SPT-2027` marked `cancelled`)
 - Admin Camera scanner (`/scan`) verifying valid QR pass code once (`Entry confirmed`) and updating issued passes table
 - Mobile (`375×812`) layout audit confirming `scrollWidth <= innerWidth` (zero horizontal overflow) across `/login`, `/register`, `/`, open mobile menu drawer, `/bookings`, QR pass modal, and `/scan`
